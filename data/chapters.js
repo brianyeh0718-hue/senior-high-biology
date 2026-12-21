@@ -19,7 +19,9 @@ window.SITE = {
         { no: '第三章', title: '呼吸與排泄', path: 'elective3/ch3/', ready: true,
           desc: '動物的呼吸構造、人體的呼吸系統與呼吸運動、氣體的交換與運輸、含氮廢物與排泄構造的演化、人體泌尿系統與尿液的形成、排泄的調節與腎臟的恆定功能；含心智圖與 65 張學習卡', cover: 'elective3/ch3/assets/slides/slide01.jpg' },
         { no: '第四章', title: '神經內分泌與免疫', path: 'elective3/ch4/', ready: true,
-          desc: '神經元與神經衝動、突觸與神經傳遞物質、人體的神經系統與反射、內分泌系統與激素的作用、激素的調節與恆定、先天免疫、後天免疫與免疫失調；含心智圖與 60 張學習卡', cover: 'elective3/ch4/assets/slides/slide01.jpg' }
+          desc: '神經元與神經衝動、突觸與神經傳遞物質、人體的神經系統與反射、內分泌系統與激素的作用、激素的調節與恆定、先天免疫、後天免疫與免疫失調；含心智圖與 60 張學習卡', cover: 'elective3/ch4/assets/slides/slide01.jpg' },
+        { no: '第五章', title: '生殖與胚胎發育', path: 'elective3/ch5/', ready: true,
+          desc: '動物的生殖方式、人類的生殖系統與配子形成、生殖的激素調節、受精與著床、胚胎發育、胎盤分娩與生殖健康；含心智圖與 55 張學習卡', cover: 'elective3/ch5/assets/slides/slide01.jpg' }
       ]
     }
   ]

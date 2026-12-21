@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修生物 III 第五章 生殖與胚胎發育</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06142b; --panel:#0b2147; --panel2:#0f2c5c; --line:rgba(120,190,255,.18);
+  --ink:#e8f1ff; --mute:#9fb6d9; --cyan:#36e0ff; --yellow:#ffd84d; --pink:#ff7aa8;
+  --orange:#ff9f43; --green:#3ee08f; --red:#ff5a5a; --radius:16px;
+  --tools-w:250px; --rail-w:60px; --side:var(--tools-w);
+}
+body.tools-min{--side:var(--rail-w)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(80,150,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(80,150,255,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6;
+  padding-left:var(--side); transition:padding-left .2s;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+
+/* ---------- Hero & nav ---------- */
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/slides/slide01.jpg) center 0%/cover;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 75%);mask-image:linear-gradient(180deg,#000 45%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,43,.1),rgba(6,20,43,.95))}
+.hero-in{position:relative;z-index:1;padding:40px 24px 28px;max-width:1200px;width:100%;margin:0 auto}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:14px}
+.hero h1{margin:6px 0 4px;font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 24px rgba(54,224,255,.35)}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,20,43,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--panel)}
+nav.top a:hover,nav.top a.on{border-color:var(--cyan);color:var(--cyan)}
+nav.top a b{color:var(--yellow);margin-right:6px}
+@media(max-width:700px){nav.top .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px}nav.top .in::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap}main{padding:8px 16px 80px}}
+
+main{max-width:1200px;margin:0 auto;padding:8px 24px 80px}
+
+/* ---------- Units ---------- */
+.unit{scroll-margin-top:64px;padding:36px 0 12px;border-bottom:1px dashed var(--line)}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.tag{flex:none;font-weight:900;font-size:22px;color:#06142b;background:var(--yellow);border-radius:12px;padding:6px 12px;box-shadow:0 0 18px rgba(255,216,77,.35)}
+.unit-head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.unit-head ul{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.unit-head li{margin:2px 0}
+.grid-a{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:start}
+.grid-b{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.grid-a,.grid-b{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--cyan);display:flex;align-items:center;gap:8px;letter-spacing:.05em}
+.card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#06142b;font-size:13px;font-weight:900}
+
+/* ---------- Carousel ---------- */
+.carousel{outline:none}
+.car-stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y}
+.car-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.car-stage img.on{opacity:1}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:none;border-radius:10px;background:rgba(6,20,43,.6);font-size:34px;line-height:1;opacity:.75}
+.car-btn:hover{opacity:1;background:rgba(54,224,255,.35)}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.car-fs{position:absolute;top:8px;right:8px;border:none;border-radius:8px;background:rgba(6,20,43,.6);padding:4px 10px;font-size:18px}
+.car-stage:fullscreen{border-radius:0}
+.car-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:none;background:rgba(159,182,217,.35);padding:0}
+.dot.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.count{color:var(--mute);font-size:14px}
+
+/* ---------- Infographic crop ---------- */
+.info-crop{width:100%;border-radius:12px;background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--line);background-color:#f6f3ec;transition:transform .2s}
+.info-crop:hover{transform:scale(1.02)}
+.cap{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
+
+/* ---------- Interactive ---------- */
+.viz svg{width:100%;height:auto;display:block;background:rgba(3,12,28,.55);border-radius:12px;border:1px solid var(--line);touch-action:none}
+.viz .lbl{fill:var(--ink);font-size:15px;font-weight:700;paint-order:stroke;stroke:#06142b;stroke-width:4px}
+.viz .sm{font-size:13px;font-weight:500}
+sup.ex{font-size:.72em;line-height:0;position:relative;top:-.05em;margin-left:.04em;font-weight:inherit}
+.handle{cursor:grab;fill:#fff;stroke:var(--cyan);stroke-width:3}
+.handle:hover{fill:var(--cyan)}
+.readout{margin-top:10px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px}
+.readout .big{font-size:20px;font-weight:700}
+.y{color:var(--yellow)}.c{color:var(--cyan)}.p{color:var(--pink)}.o{color:var(--orange)}.g{color:var(--green)}.r{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button,.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:14px}
+.seg button.on,.btn.pri{background:var(--cyan);color:#06142b;border-color:var(--cyan);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl input[type=range]{accent-color:var(--cyan);width:150px;vertical-align:middle}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+
+/* ---------- Quiz ---------- */
+.q{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qt{margin:0 0 8px;font-size:16px}
+.qt b{color:var(--yellow);margin-right:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:7px 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.opt span{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--panel2);font-size:12px;font-weight:700}
+.opt:hover{border-color:var(--cyan)}
+.answered .opt{cursor:default}
+.opt.right{border-color:var(--green);background:rgba(62,224,143,.18)}
+.opt.wrong{border-color:var(--red);background:rgba(255,90,90,.18)}
+.exp{margin:6px 0 0;font-size:14px;display:none}
+.exp.ok{display:block;color:var(--green)}.exp.no{display:block;color:#ffb3b3}
+.q-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.score{font-weight:700;color:var(--yellow)}
+
+/* ---------- YouTube ---------- */
+.yt-player{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.yt-player iframe{width:100%;height:100%;border:0;display:block}
+.yt-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.yt-bar a{color:var(--cyan);font-size:14px}
+
+/* ---------- Review ---------- */
+.review-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+.full-info{width:100%;border-radius:12px;cursor:zoom-in;display:block}
+video{width:100%;border-radius:12px;background:#000;display:block}
+
+/* ---------- Lightbox / big overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(2,8,20,.88);display:none;place-items:center;padding:20px}
+.overlay.on{display:grid}
+.overlay img{max-width:96vw;max-height:94vh;border-radius:10px}
+#bigShow .bignum{font-size:min(38vw,60vh);font-weight:900;line-height:1;color:var(--yellow);text-shadow:0 0 60px rgba(255,216,77,.5);font-variant-numeric:tabular-nums}
+#bigShow .bigsub{text-align:center;color:var(--mute);font-size:22px;margin-top:10px}
+#bigShow.alarm .bignum{color:var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- Tools panel ---------- */
+/* 左側直式工具列：固定在左邊、整個高度；頁面內容用 body 的 padding-left 讓位，所以不會被遮住。
+   收合時變成 60px 寬的圖示列（body.tools-min）。 */
+.tools{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:1000;background:rgba(11,33,71,.98);border-right:1px solid rgba(54,224,255,.45);box-shadow:4px 0 24px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:width .2s}
+.tools-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;background:linear-gradient(180deg,#123a78,#0e2d5f);user-select:none;font-weight:700;white-space:nowrap}
+.tools-head button{border:none;background:rgba(255,255,255,.14);border-radius:8px;width:34px;height:30px;font-size:16px;flex:none}
+.tools-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px}
+.tool-tabs{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.tool-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:15px;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.tool-tabs i{font-style:normal;font-size:20px;line-height:1}
+.tool-tabs button.on{background:var(--cyan);color:#06142b;font-weight:700;border-color:var(--cyan)}
+.tools.min .tools-head{justify-content:center;padding:12px 0}
+.tools.min .tools-head .lbl,.tools.min .tool-tabs span,.tools.min .tool-pane{display:none!important}
+.tools.min .tools-body{padding:10px 8px}
+.tools.min .tool-tabs button{justify-content:center;padding:10px 0}
+.tool-pane{display:none}.tool-pane.on{display:block}
+.trow{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.trow input[type=number]{width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#06142b;color:var(--ink)}
+.tbtn{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 4px;font-size:14px}
+.tbtn.on{border-color:var(--cyan);color:var(--cyan)}
+.tbig{width:100%;border:none;border-radius:12px;padding:10px;font-size:17px;font-weight:900;background:linear-gradient(90deg,var(--yellow),#ffb84d);color:#06142b;margin:6px 0}
+.tbig.stop{background:linear-gradient(90deg,var(--pink),var(--red));color:#fff}
+.lot-num{text-align:center;font-size:72px;font-weight:900;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums;min-height:80px}
+.lot-hist{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;font-size:13px}
+.lot-hist span{background:var(--panel2);border-radius:6px;padding:1px 7px}
+.lot-info{font-size:13px;color:var(--mute)}
+.chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.timer-disp{text-align:center;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cyan);line-height:1.15}
+.timer-disp.alarm{color:var(--red);animation:blink .5s steps(2) infinite}
+.swatches{display:flex;gap:8px;margin:8px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+#ink{position:fixed;inset:0;width:100%;height:100%;z-index:900;pointer-events:none}
+#ink.active{pointer-events:auto;cursor:crosshair}
+body.inking .tools{box-shadow:inset 0 0 0 3px var(--pink),4px 0 24px rgba(0,0,0,.35)}
+@media(max-width:700px){:root{--tools-w:210px;--rail-w:52px}}
+.info-strip{margin-bottom:18px}
+.stack{display:grid;gap:18px;align-content:start}
+.info-strip .info-crop{max-width:1100px;margin:0 auto}
+/* ---------- Mind map ---------- */
+.mm-root{text-align:center;margin:0 auto 16px;max-width:420px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#36e0ff,#7aa8ff);color:#06142b;font-weight:900;font-size:22px;box-shadow:0 0 24px rgba(54,224,255,.35)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mm-br{border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;background:rgba(3,12,28,.5);padding:10px 12px}
+.mm-br h4{margin:0 0 8px;color:var(--bc);font-size:17px}
+.mm-br details{margin:6px 0;border-left:2px solid var(--bc);padding-left:10px}
+.mm-br summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.mm-br summary::-webkit-details-marker{display:none}
+.mm-br summary::before{content:'▸ ';color:var(--bc)}
+.mm-br details[open]>summary::before{content:'▾ '}
+.mm-leaf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.mm-leaf span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+/* ---------- Flashcards ---------- */
+.fc-wrap{max-width:760px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;height:280px;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px 28px;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:700;line-height:1.5;overflow:auto}
+.fc-front{background:linear-gradient(160deg,#123a78,#0b2147);border:2px solid var(--cyan)}
+.fc-back{background:linear-gradient(160deg,#1b4d3a,#0b2a24);border:2px solid var(--green);transform:rotateY(180deg);font-weight:500}
+.fc-tag{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mute);font-weight:500}
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.fc-stat{color:var(--mute);font-size:14px;text-align:center;margin-top:8px}
+@media(max-width:700px){.fc{height:320px}}
+.viz text.y{fill:var(--yellow)}.viz text.c{fill:var(--cyan)}.viz text.p{fill:var(--pink)}.viz text.o{fill:var(--orange)}.viz text.g{fill:var(--green)}
+.seg button:disabled{opacity:.4}
+.ctrl input[type=range]:disabled{opacity:.35}
+.organs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.organs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px}
+.organs button.sel{background:var(--yellow);color:#06142b;border-color:var(--yellow);font-weight:700}
+.organs button.done{opacity:.3;cursor:default}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">高中選修生物 III（龍騰版）· 第五章</div>
+    <h1>生殖與胚胎發育</h1>
+    <p>5-1 動物的生殖方式 ｜ 5-2 人類的生殖系統與配子形成 ｜ 5-3 生殖的激素調節 ｜ 5-4 受精與著床 ｜ 5-5 胚胎發育 ｜ 5-6 胎盤、分娩與生殖健康</p>
+  </div>
+</header>
+
+<nav class="top"><div class="in">
+  <a href="../" title="回到選修生物 III 目錄"><b>⌂</b>選修生物 III</a>
+  <a href="#s1"><b>5-1</b>生殖方式</a>
+  <a href="#s2"><b>5-2</b>配子形成</a>
+  <a href="#s3"><b>5-3</b>激素調節</a>
+  <a href="#s4"><b>5-4</b>受精著床</a>
+  <a href="#s5"><b>5-5</b>胚胎發育</a>
+  <a href="#s6"><b>5-6</b>胎盤分娩</a>
+  <a href="#mind"><b>🧠</b>心智圖</a>
+  <a href="#cards"><b>🃏</b>學習卡</a>
+  <a href="#review"><b>★</b>總複習</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 5-1 ================= -->
+<section class="unit" id="s1">
+  <div class="unit-head"><span class="tag">5-1</span><div>
+    <h2>動物的生殖方式</h2>
+    <ul><li>無性生殖（分裂、出芽、斷裂再生、孤雌生殖）繁殖快、不需配偶，但子代遺傳組成與親代相同，變異小</li><li>有性生殖經減數分裂與受精產生遺傳多樣性；體外受精需要水，體內受精讓動物能在陸地繁殖</li></ul>
+  </div></div>
+  <div class="card info-strip" style="max-width:520px"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s1" role="img" aria-label="資訊圖表：生殖方式"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：無性 vs 有性族群大挑戰</h3>
+      <svg id="v1" viewBox="0 0 520 330"></svg>
+      <div class="ctrl">
+        <button class="btn pri" id="v1next">▶ 繁殖一代</button>
+        <button class="btn" id="v1dis" style="border-color:var(--red)">☣ 新病害來襲</button>
+        <button class="btn" id="v1reset">↺ 重新開始</button>
+        <label class="chk"><input type="checkbox" id="v1stable"> 只在穩定環境中比賽（不出現病害）</label>
+      </div>
+      <p class="hint">簡化模型：顏色代表基因型（共 8 種）。無性族群每代 ×2，但全部是同一個基因型的複製；有性族群只有雌性能生產，每代約 ×1.5，但後代的基因組合各不相同。新病害來襲時，8 種基因型中只有隨機 2 種具有抵抗力，其他全部死亡。</p>
+      <div class="readout" id="v1out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="2,3"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5-2 ================= -->
+<section class="unit" id="s2">
+  <div class="unit-head"><span class="tag">5-2</span><div>
+    <h2>人類的生殖系統與配子形成</h2>
+    <ul><li>睪丸曲細精管產生精子、間質細胞分泌睪固酮；卵巢產卵與分泌激素；受精在輸卵管上段，著床在子宮內膜</li><li>1 個初級精母細胞 → 4 個精子；1 個初級卵母細胞 → 1 個卵 + 極體（細胞質不平均分配）；排出的是停在減數分裂 II 中期的次級卵母細胞</li></ul>
+  </div></div>
+  <div class="card info-strip" style="max-width:520px"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s2" role="img" aria-label="資訊圖表：配子形成"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：配子形成逐步演示與精子的旅程</h3>
+      <div class="seg" id="v2tabs"><button class="on" data-tab="gam">精子形成 vs 卵子形成</button><button data-tab="path">精子的路線</button></div>
+      <div id="v2gam">
+        <div class="seg" id="v2kind"><button class="on" data-kind="sp">精子形成</button><button data-kind="oo">卵子形成</button></div>
+        <svg id="v2" viewBox="0 0 520 330"></svg>
+        <div class="ctrl">
+          <button class="btn" id="v2prev">‹ 上一步</button><button class="btn pri" id="v2step">下一步 ›</button>
+          <label>初級母細胞數目 <b id="v2nv"></b> 個 <input type="range" id="v2n" min="1" max="100" step="1" value="100"></label>
+        </div>
+      </div>
+      <div id="v2path" hidden>
+        <svg id="v2p" viewBox="0 0 520 330"></svg>
+        <div class="seg" id="v2org" style="margin-top:10px"><button data-org="0">睪丸</button><button data-org="1">副睪</button><button data-org="2">輸精管</button><button data-org="3">儲精囊</button><button data-org="4">攝護腺</button><button data-org="5">尿道球腺</button><button data-org="6">尿道</button></div>
+        <div class="ctrl" style="margin-top:4px"><button class="btn pri" id="v2go">▶ 精子出發</button><label class="chk"><input type="checkbox" id="v2cut"> 輸精管結紮</label></div>
+      </div>
+      <div class="readout" id="v2out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="4,5,6"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5-3 ================= -->
+<section class="unit" id="s3">
+  <div class="unit-head"><span class="tag">5-3</span><div>
+    <h2>生殖的激素調節</h2>
+    <ul><li>下視丘 GnRH → 腦垂腺前葉 FSH、LH → 性腺；男性以負回饋為主（睪固酮、抑制素）</li><li>月經週期：濾泡期雌激素上升 → 高濃度雌激素正回饋造成 LH 高峰 → 排卵 → 黃體素維持內膜並負回饋 → 黃體退化則月經來潮；排卵日 ≈ 週期天數 − 14</li></ul>
+  </div></div>
+  <div class="card info-strip" style="max-width:520px"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s3" role="img" aria-label="資訊圖表：激素調節"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：月經週期儀表板</h3>
+      <svg id="v3" viewBox="0 0 520 380"></svg>
+      <div class="ctrl">
+        <label>第 <b id="v3dv"></b> 天 <input type="range" id="v3d" min="1" max="28" step="1" value="14"></label>
+        <label>週期長度 <b id="v3lv"></b> 天 <input type="range" id="v3l" min="25" max="35" step="1" value="28"></label>
+      </div>
+      <div class="seg" id="v3mode" style="margin-top:10px"><button class="on" data-mode="normal">正常週期</button><button data-mode="preg">受精懷孕（hCG）</button><button data-mode="pill">口服避孕藥</button><button data-mode="nopit">切除腦垂腺</button></div>
+      <p class="hint">曲線為示意（相對濃度），不是實際數值。可拖曳圖上的直線選擇日期；排卵日與黃體期長度依「排卵日 ≈ 週期天數 − 14」計算。</p>
+      <div class="readout" id="v3out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="7,8,9"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5-4 ================= -->
+<section class="unit" id="s4">
+  <div class="unit-head"><span class="tag">5-4</span><div>
+    <h2>受精與著床</h2>
+    <ul><li>頂體反應分解放射冠與透明帶 → 一個精子進入 → 阻止多精入卵 → 完成減數分裂 II → 2n 受精卵；受精在輸卵管上段</li><li>卵裂（總體積不變）→ 桑椹胚 → 囊胚（滋胚層＋內細胞團）→ 第 6～7 天著床；滋胚層分泌 hCG 維持黃體，驗孕即測 hCG</li></ul>
+  </div></div>
+  <div class="card info-strip" style="max-width:520px"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s4" role="img" aria-label="資訊圖表：受精與著床"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：受精卵的七日旅程與易受孕期</h3>
+      <div class="seg" id="v4tabs"><button class="on" data-tab="trip">七日旅程</button><button data-tab="win">易受孕期</button></div>
+      <div id="v4trip">
+        <svg id="v4" viewBox="0 0 520 330"></svg>
+        <div class="ctrl">
+          <label>受精後第 <b id="v4tv"></b> 天 <input type="range" id="v4t" min="0" max="10" step="0.5" value="0"></label>
+          <button class="btn pri" id="v4play">▶ 播放</button>
+          <label class="chk"><input type="checkbox" id="v4ect"> 輸卵管阻塞（子宮外孕）</label>
+        </div>
+      </div>
+      <div id="v4win" hidden>
+        <svg id="v4w" viewBox="0 0 520 300"></svg>
+        <div class="ctrl">
+          <label>週期長度 <b id="v4lv"></b> 天 <input type="range" id="v4l" min="25" max="35" step="1" value="28"></label>
+          <label>精子存活 <b id="v4sv"></b> 天 <input type="range" id="v4s" min="1" max="5" step="1" value="3"></label>
+        </div>
+        <p class="hint">點日曆上的某一天代表「精子在這一天進入」，看看能不能遇到卵。卵排出後約 12～24 小時具受精能力（以 1 天計）。</p>
+      </div>
+      <div class="readout" id="v4out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="10,11,12"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5-5 ================= -->
+<section class="unit" id="s5">
+  <div class="unit-head"><span class="tag">5-5</span><div>
+    <h2>胚胎發育</h2>
+    <ul><li>原腸胚形成三胚層：外胚層（表皮、神經系統）、中胚層（骨骼、肌肉、循環、排泄、生殖）、內胚層（消化道與呼吸道內襯、肝、胰）</li><li>細胞分化：DNA 相同，表現的基因不同；胚外膜（羊膜、絨毛膜、尿囊、卵黃囊）與羊膜卵讓爬蟲類、鳥類能在陸地繁殖</li></ul>
+  </div></div>
+  <div class="card info-strip" style="max-width:520px"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s5" role="img" aria-label="資訊圖表：胚胎發育"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：胚層配對與基因開關</h3>
+      <div class="seg" id="v5tabs"><button class="on" data-tab="germ">三胚層配對挑戰</button><button data-tab="gene">細胞分化的基因開關</button><button data-tab="egg">雞蛋裡的胚外膜</button></div>
+      <div id="v5germ">
+        <svg id="v5" viewBox="0 0 520 300"></svg>
+        <div class="organs" id="v5org"></div>
+        <div class="ctrl"><button class="btn" id="v5reset">↺ 重新挑戰</button></div>
+        <p class="hint">先點下方一個器官，再點上方的胚層。</p>
+      </div>
+      <div id="v5gene" hidden>
+        <div class="seg" id="v5cell"><button class="on" data-cell="nerve">神經細胞</button><button data-cell="muscle">肌肉細胞</button><button data-cell="rbc">紅血球前驅細胞</button><button data-cell="beta">胰島 β 細胞</button><button data-cell="lens">水晶體細胞</button></div>
+        <svg id="v5g" viewBox="0 0 520 300"></svg>
+      </div>
+      <div id="v5egg" hidden>
+        <svg id="v5e" viewBox="0 0 520 320"></svg>
+        <div class="seg" id="v5mem" style="margin-top:10px"><button data-mem="amnion">羊膜</button><button data-mem="chorion">絨毛膜</button><button data-mem="allantois">尿囊</button><button data-mem="yolk">卵黃囊</button></div>
+      </div>
+      <div class="readout" id="v5out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="13,14,15"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s5"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5-6 ================= -->
+<section class="unit" id="s6">
+  <div class="unit-head"><span class="tag">5-6</span><div>
+    <h2>胎盤、分娩與生殖健康</h2>
+    <ul><li>胎盤由絨毛膜＋子宮內膜組成，母胎血液不直接混合；O₂、養分、IgG 進入胎兒，CO₂、尿素回到母體；酒精、尼古丁、部分病毒也能通過</li><li>分娩靠催產素正回饋；泌乳素製造乳汁、催產素排出乳汁；保險套是唯一能降低性傳染病風險的避孕方法</li></ul>
+  </div></div>
+  <div class="card info-strip" style="max-width:520px"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s6" role="img" aria-label="資訊圖表：胎盤與分娩"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：胎盤交換站與分娩正回饋</h3>
+      <div class="seg" id="v6tabs"><button class="on" data-tab="pla">胎盤交換站</button><button data-tab="birth">分娩正回饋</button><button data-tab="contra">避孕方法作用在哪裡</button></div>
+      <div id="v6pla">
+        <svg id="v6" viewBox="0 0 520 320"></svg>
+        <div class="seg" id="v6sub" style="margin-top:10px"></div>
+      </div>
+      <div id="v6birth" hidden>
+        <svg id="v6b" viewBox="0 0 520 320"></svg>
+        <div class="ctrl"><button class="btn pri" id="v6loop">▶ 下一輪循環</button><button class="btn" id="v6auto">⏩ 自動播放</button><button class="btn" id="v6br">↺ 重設</button></div>
+      </div>
+      <div id="v6contra" hidden>
+        <svg id="v6c" viewBox="0 0 520 320"></svg>
+        <div class="seg" id="v6m" style="margin-top:10px"><button data-cm="condom">保險套</button><button data-cm="pill">口服避孕藥</button><button data-cm="iud">子宮內避孕器</button><button data-cm="vas">輸精管結紮</button><button data-cm="tubal">輸卵管結紮</button><button data-cm="rhythm">安全期法</button></div>
+      </div>
+      <div class="readout" id="v6out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="16,17,18"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s6"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Mind map ================= -->
+<section class="unit" id="mind">
+  <div class="unit-head"><span class="tag">🧠</span><div>
+    <h2>本章心智圖</h2>
+    <ul><li>NotebookLM 產生的概念架構（中文版）：點小標題可展開或收合</li><li>上課可先全部收合，請學生猜每個分支下面有什麼，再逐一打開</li></ul>
+  </div></div>
+  <div class="card">
+    <div class="fc-bar" style="justify-content:flex-start;margin:0 0 12px"><button class="btn pri" id="mmOpen">全部展開</button><button class="btn" id="mmClose">全部收合</button></div>
+    <div id="mindmap"></div>
+  </div>
+</section>
+
+<!-- ================= Flashcards ================= -->
+<section class="unit" id="cards">
+  <div class="unit-head"><span class="tag">🃏</span><div>
+    <h2>學習卡</h2>
+    <ul><li>點卡片（或按空白鍵）翻面看答案；← → 切換上一張、下一張</li><li>標記「我會了／再複習」，可以只練還不熟的卡片；標記只存在這台電腦的瀏覽器</li></ul>
+  </div></div>
+  <div class="card"><div class="fc-wrap">
+    <div class="seg" id="fcFilter"><button class="on" data-f="all">全部</button><button data-f="todo">只練「再複習」與未標記</button></div>
+    <div class="fc" id="fc" tabindex="0" role="button" aria-label="學習卡，點一下翻面"><div class="fc-in">
+      <div class="fc-face fc-front"><span class="fc-tag" id="fcTagF"></span><div id="fcFront"></div></div>
+      <div class="fc-face fc-back"><span class="fc-tag" id="fcTagB"></span><div id="fcBack"></div></div>
+    </div></div>
+    <div class="fc-bar">
+      <button class="btn" id="fcPrev">‹ 上一張</button><button class="btn pri" id="fcFlip">翻面</button><button class="btn" id="fcNext">下一張 ›</button>
+      <button class="btn" id="fcShuffle">🔀 洗牌</button>
+    </div>
+    <div class="fc-bar">
+      <button class="btn" id="fcKnow" style="border-color:var(--green)">✔ 我會了</button><button class="btn" id="fcAgain" style="border-color:var(--orange)">↻ 再複習</button><button class="btn" id="fcReset">清除標記</button>
+    </div>
+    <div class="fc-stat" id="fcStat"></div>
+  </div></div>
+</section>
+
+<!-- ================= Review ================= -->
+<section class="unit" id="review">
+  <div class="unit-head"><span class="tag">★</span><div>
+    <h2>總複習</h2>
+    <ul><li>本章重點總整理、形成性評量 10 題（附答案）、完整資訊圖表與教學影片</li></ul>
+  </div></div>
+  <div class="review-grid">
+    <div>
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報：重點總整理與形成性評量</h3><div class="carousel" data-slides="1,19,20,21"></div></div>
+      <div class="card" style="margin-top:18px"><h3><span class="n">▶</span>NotebookLM 教學影片</h3>
+        <div class="yt-player" id="mainVideo"><iframe src="https://www.youtube.com/embed/N-DeXjBOkXs?rel=0&amp;playsinline=1" title="選修生物 III 第五章 生殖與胚胎發育 教學影片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="yt-bar"><span class="hint" style="margin:0">若無法播放，請改在 YouTube 觀看</span><a href="https://www.youtube.com/watch?v=N-DeXjBOkXs" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      </div>
+    </div>
+    <div class="card"><h3><span class="n">4</span>完整資訊圖表</h3><img class="full-info" src="assets/infographic.jpg" alt="生殖與胚胎發育完整資訊圖表"><div class="cap">點一下放大</div></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= Tools ================= -->
+<aside class="tools" id="tools">
+  <div class="tools-head" id="toolsHead"><span class="lbl">🧰 教學工具</span><button id="toolsMin" title="收合成工具列">«</button></div>
+  <div class="tools-body">
+    <div class="tool-tabs">
+      <button class="on" data-t="lot" title="抽籤"><i>🎲</i><span>抽籤</span></button><button data-t="timer" title="計時器"><i>⏱</i><span>計時</span></button><button data-t="pen" title="畫筆"><i>✏️</i><span>畫筆</span></button>
+    </div>
+
+    <div class="tool-pane on" data-p="lot">
+      <div class="trow">座號 <input type="number" id="lotFrom" value="1" min="1"> 到 <input type="number" id="lotTo" value="30" min="1"></div>
+      <label class="chk"><input type="checkbox" id="lotNoRep" checked> 抽過的不重複</label>
+      <div class="lot-num" id="lotNum">?</div>
+      <button class="tbig" id="lotGo">🎲 開始抽籤</button>
+      <div class="lot-info" id="lotInfo">已抽：</div>
+      <div class="lot-hist" id="lotHist"></div>
+      <div class="trow"><button class="tbtn" id="lotReset">清除紀錄</button><label class="chk" style="flex:1"><input type="checkbox" id="lotBig" checked> 放大顯示</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="timer">
+      <div class="timer-disp" id="tDisp">03:00</div>
+      <div class="trow">
+        <button class="tbtn" data-s="30">30秒</button><button class="tbtn" data-s="60">1分</button><button class="tbtn" data-s="180">3分</button><button class="tbtn" data-s="300">5分</button><button class="tbtn" data-s="600">10分</button>
+      </div>
+      <div class="trow">
+        <button class="tbtn" data-d="-60">−1分</button><button class="tbtn" data-d="-10">−10秒</button><button class="tbtn" data-d="10">+10秒</button><button class="tbtn" data-d="60">+1分</button>
+      </div>
+      <button class="tbig" id="tStart">▶ 開始</button>
+      <div class="trow"><button class="tbtn" id="tReset">↺ 重設</button><button class="tbtn" id="tBig">⛶ 放大</button><label class="chk"><input type="checkbox" id="tSound" checked> 鈴聲</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="pen">
+      <button class="tbig" id="penToggle">✏️ 開始畫筆</button>
+      <div class="swatches" id="penColors"></div>
+      <div class="trow">粗細 <input type="range" id="penSize" min="2" max="24" value="5" style="flex:1;accent-color:var(--cyan)"></div>
+      <div class="trow" id="penModes"><button class="tbtn on" data-m="pen">畫筆</button><button class="tbtn" data-m="hl">螢光筆</button><button class="tbtn" data-m="er">橡皮擦</button></div>
+      <div class="trow"><button class="tbtn" id="penUndo">↶ 復原</button><button class="tbtn" id="penClear">🗑 全部清除</button></div>
+      <p class="hint">畫的內容會跟著頁面捲動。按 Esc 結束畫筆。</p>
+    </div>
+  </div>
+</aside>
+
+<canvas id="ink"></canvas>
+<div class="overlay" id="lightbox"><img alt="放大圖"></div>
+<div class="overlay" id="bigShow"><div><div class="bignum" id="bigNum"></div><div class="bigsub" id="bigSub">點任意處關閉</div></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(g,x,y,s,cls='lbl',anchor='middle'){const t=el('text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},g);t.textContent=s;return t;}
+const D=Math.PI/180;
+function norm(d){while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;return d;}
+function arcD(P,Q,R,r,sector){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);const d=norm(Math.atan2(R.y-P.y,R.x-P.x)-a1);const a2=a1+d;
+  const x1=P.x+r*Math.cos(a1),y1=P.y+r*Math.sin(a1),x2=P.x+r*Math.cos(a2),y2=P.y+r*Math.sin(a2);
+  const s=`A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  return sector?`M${P.x},${P.y} L${x1.toFixed(1)},${y1.toFixed(1)} ${s} Z`:`M${x1.toFixed(1)},${y1.toFixed(1)} ${s}`;}
+function midDir(P,Q,R){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);return a1+norm(Math.atan2(R.y-P.y,R.x-P.x)-a1)/2;}
+function ang(P,Q,R){return Math.abs(norm(Math.atan2(Q.y-P.y,Q.x-P.x)-Math.atan2(R.y-P.y,R.x-P.x)))/D;}
+function dist(P,Q){return Math.hypot(P.x-Q.x,P.y-Q.y);}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function drag(svg,h,onMove){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);
+  const mv=ev=>onMove(svgPt(svg,ev));const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f0=v=>Math.round(v), f1=v=>(Math.round(v*10)/10).toString();
+
+/* ================= Carousel ================= */
+function buildCarousel(root){
+  const ids=root.dataset.slides.split(',').map(Number);
+  root.innerHTML=`<div class="car-stage">${ids.map((n,i)=>`<img src="assets/slides/slide${String(n).padStart(2,'0')}.jpg" alt="簡報第 ${n} 頁" class="${i?'':'on'}" draggable="false">`).join('')}
+    <button class="car-btn prev" aria-label="上一張">‹</button><button class="car-btn next" aria-label="下一張">›</button>
+    <button class="car-fs" title="全螢幕播放">⛶</button></div>
+    <div class="car-bar"><div class="dots">${ids.map((n,i)=>`<button class="dot ${i?'':'on'}" aria-label="第 ${i+1} 張"></button>`).join('')}</div><span class="count">1 / ${ids.length}</span></div>`;
+  let i=0;const st=$('.car-stage',root),imgs=$$('img',root),dots=$$('.dot',root),cnt=$('.count',root);
+  const go=k=>{i=(k+ids.length)%ids.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${ids.length}`;};
+  $('.prev',root).onclick=()=>go(i-1);$('.next',root).onclick=()=>go(i+1);
+  dots.forEach((d,j)=>d.onclick=()=>go(j));
+  root.tabIndex=0;
+  const key=e=>{if(e.key==='ArrowLeft'){go(i-1);e.preventDefault();}if(e.key==='ArrowRight'){go(i+1);e.preventDefault();}};
+  root.addEventListener('keydown',key);
+  document.addEventListener('keydown',e=>{if(document.fullscreenElement===st)key(e);});
+  $('.car-fs',root).onclick=()=>{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen&&st.requestFullscreen();};
+  let sx=null;st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX;});
+  st.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null;});
+}
+$$('.carousel').forEach(buildCarousel);
+
+/* ================= Infographic crops ================= */
+const IW=1530,IH=2720;
+const CROPS={s1:[66,425,688,626],s2:[778,425,688,626],s3:[66,1071,688,621],s4:[778,1071,688,621],s5:[66,1712,688,638],s6:[778,1712,688,638]};
+const lb=$('#lightbox');
+function openLB(src){$('img',lb).src=src;lb.classList.add('on');}
+lb.onclick=()=>lb.classList.remove('on');
+$$('.info-crop').forEach(r=>{const[x,y,w,h]=CROPS[r.dataset.crop];
+  r.style.aspectRatio=`${w}/${h}`;r.style.backgroundImage='url(assets/infographic.jpg)';
+  r.style.backgroundSize=`${IW/w*100}% auto`;r.style.backgroundPosition=`${x/(IW-w)*100}% ${y/(IH-h)*100}%`;
+  r.onclick=()=>openLB('assets/infographic.jpg');});
+$('.full-info').onclick=()=>openLB('assets/infographic.jpg');
+
+function segTabs(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',()=>{$$('button',root).forEach(x=>x.classList.toggle('on',x===b));cb(b);}));}
+/* ================= Quiz ================= */
+const QUIZ={
+ s1:[
+  {q:'渦蟲被切成數段後，每段都能長成完整個體，這屬於哪一種生殖方式？',o:['分裂生殖','出芽生殖','斷裂與再生','孤雌生殖'],a:2,e:'身體斷成數段、每段再生出缺少的部分，稱為斷裂與再生。草履蟲是分裂生殖、水螅是出芽生殖、蚜蟲是孤雌生殖。'},
+  {q:'下列何者是有性生殖相較於無性生殖的主要優點？',o:['子代遺傳變異大，族群較能適應環境變化','不需要尋找配偶','繁殖速度較快','子代與親代遺傳組成完全相同'],a:0,e:'減數分裂中的互換、獨立分配與受精時的隨機結合，使子代有多樣的基因組合；其餘三項都是無性生殖的特點。'},
+  {q:'蜜蜂的雄蜂由未受精卵發育而成。若蜂后體細胞有 32 條染色體，雄蜂的體細胞有幾條？',o:['64 條','32 條','8 條','16 條'],a:3,e:'未受精卵只有一套染色體（n），雄蜂直接由它發育，所以是 n = 16 條。'},
+  {q:'青蛙的「抱接」中，雄蛙抱住雌蛙同時排精，其受精方式為何？',o:['體內受精','體外受精','孤雌生殖','自體受精'],a:1,e:'抱接只是讓精卵同時排出、提高受精率，精卵仍在水中結合，屬於體外受精。'},
+  {q:'某種珊瑚在一年中只有幾個夜晚、在數分鐘內集體釋放大量卵與精子。下列推論何者最恰當？',o:['集中在同一時間釋放，可提高精卵在海水中相遇的機率','珊瑚行體內受精，所以需要同步','珊瑚靠孤雌生殖，精子沒有作用','大量釋放配子是為了讓胚胎在母體內發育'],a:0,e:'體外受精的配子在海水中很快被稀釋、被捕食，同步大量釋放能提高受精率；珊瑚並非體內受精，也不是胎生。'},
+  {q:'下表比較四種動物，哪一組「受精方式」與「胚胎發育場所」的配對正確？',o:['雞：體外受精、卵生','孔雀魚：體外受精、胎生','人類：體內受精、卵胎生','鯊魚（部分種類）：體內受精、卵胎生'],a:3,e:'部分鯊魚體內受精，胚胎在母體內的卵中發育、主要靠卵黃，孵化後產出，屬卵胎生。雞為體內受精、卵生；孔雀魚為體內受精、卵胎生；人類為胎生。'},
+  {q:'一片以分株（無性方式）大量種植的單一品系香蕉園，遭新型真菌病害後幾乎全部感染。下列解釋何者最合理？',o:['無性繁殖使植株產生大量突變','族群缺乏遺傳變異，若一株不具抵抗力，其他植株也同樣沒有','真菌只會感染有性生殖的植物','有性生殖的植物不會感染真菌'],a:1,e:'無性生殖的子代遺傳組成與親代相同，整個族群像同一個個體，環境一改變就可能同時受害。'},
+  {q:'蚯蚓雌雄同體，卻通常與另一條蚯蚓交換精子。這種行為最主要的生物學意義是？',o:['減少能量消耗','讓卵在體外受精','增加子代的遺傳變異','避免產生配子'],a:2,e:'異體受精讓子代得到兩個個體的基因，增加遺傳多樣性；自體受精則變異較小。'}],
+ s2:[
+  {q:'男性生殖系統中，儲存精子並使精子成熟、獲得運動能力的構造是？',o:['睪丸','副睪','輸精管','攝護腺'],a:1,e:'副睪儲存精子，精子在此成熟並獲得運動能力；睪丸製造精子，輸精管運送，攝護腺分泌鹼性液體。'},
+  {q:'正常情況下，人類受精作用發生在哪裡？',o:['子宮內膜','卵巢','子宮頸','輸卵管上段'],a:3,e:'受精發生在輸卵管上段（壺腹部）；受精卵一邊卵裂一邊被送到子宮，再著床於子宮內膜。'},
+  {q:'50 個初級精母細胞與 50 個初級卵母細胞，正常情況下最多分別形成多少精子與卵？',o:['200 個精子、50 個卵','100 個精子、100 個卵','200 個精子、200 個卵','50 個精子、50 個卵'],a:0,e:'1 個初級精母細胞 → 4 個精子；1 個初級卵母細胞 → 1 個卵 + 極體。50 × 4 = 200、50 × 1 = 50。'},
+  {q:'人類的次級卵母細胞與第一極體，各含幾條染色體？',o:['46；46','46；23','23；23','23；0'],a:2,e:'減數分裂 I 後同源染色體分開，次級卵母細胞與第一極體都是 n = 23 條（每條仍含兩條染色分體）。'},
+  {q:'一名男性的睪丸停留在腹腔內（隱睪症），檢查發現不孕但鬍鬚、喉結等第二性徵正常。下列解釋何者最恰當？',o:['腹腔缺氧，間質細胞無法分泌睪固酮','輸精管被腹腔器官壓住','腦垂腺無法分泌 LH','腹腔溫度較高，曲細精管無法正常產生精子，但間質細胞仍分泌睪固酮'],a:3,e:'精子形成需要比體溫低約 2～3 °C 的環境；睪固酮由間質細胞分泌，受溫度影響較小，所以第二性徵正常。'},
+  {q:'卵子形成時細胞質不平均分配，最主要的意義是？',o:['讓唯一的卵保留足夠養分與胞器，供早期胚胎發育使用','讓極體也能受精','使卵能自行游動','讓卵的染色體數加倍'],a:0,e:'卵裂期胚胎幾乎不從外界吸收養分，靠卵本身儲存的物質；極體細胞質很少，最後退化。'},
+  {q:'比較人類精子形成與卵子形成，下列敘述何者錯誤？',o:['精子形成從青春期開始，可持續一生','卵子形成在胎兒時期就已開始','排卵時卵已完成減數分裂 II','一個初級卵母細胞最多只形成一個卵'],a:2,e:'排出的是停在減數分裂 II 中期的次級卵母細胞，要等精子進入後才完成減數分裂 II、放出第二極體。'},
+  {q:'若某男性先天缺少儲精囊，最可能出現下列哪一種情形？',o:['精子無法形成','精液量明顯減少、精子缺乏果糖能量來源','睪固酮無法分泌','精子無法從副睪進入輸精管'],a:1,e:'儲精囊分泌含果糖的黏液，是精液的主要成分；缺少時精液量減少、精子能量不足。精子形成在睪丸、睪固酮由間質細胞分泌，不受影響。'}],
+ s3:[
+  {q:'下視丘分泌哪一種激素，刺激腦垂腺前葉分泌 FSH 與 LH？',o:['GnRH','hCG','催產素','黃體素'],a:0,e:'下視丘分泌促性腺激素釋放激素（GnRH）→ 腦垂腺前葉分泌 FSH、LH → 作用於性腺。'},
+  {q:'在男性體內，LH 的主要作用是？',o:['促進塞氏細胞支持精子形成','分泌抑制素','刺激間質細胞分泌睪固酮','促進精子在副睪成熟'],a:2,e:'LH 刺激間質細胞分泌睪固酮；FSH 作用於塞氏細胞促進精子形成，塞氏細胞分泌抑制素負回饋 FSH。'},
+  {q:'月經週期穩定為 30 天的女性，約在第幾天排卵？',o:['第 14 天','第 16 天','第 15 天','第 18 天'],a:1,e:'黃體期長度約固定 14 天，排卵日 ≈ 30 − 14 = 第 16 天；週期變長主要是濾泡期變長。'},
+  {q:'排卵前出現 LH 高峰，主要是什麼造成的？',o:['低濃度黃體素的負回饋','hCG 的刺激','睪固酮的負回饋','高濃度雌激素對下視丘與腦垂腺的正回饋'],a:3,e:'濾泡期後段雌激素持續處於高濃度，由負回饋轉為正回饋，刺激 LH 大量分泌，約一天後排卵。'},
+  {q:'某女性的基礎體溫紀錄：第 1～15 天約 36.3 °C，第 16 天起升到約 36.7 °C 並持續到第 30 天仍未下降，也沒有月經。下列推論何者最合理？',o:['可能已懷孕，hCG 使黃體持續分泌黃體素','雌激素持續升高造成體溫上升','她尚未排卵','她的腦垂腺被切除'],a:0,e:'排卵後黃體素使體溫上升；高溫期持續超過約 18 天、月經未來，表示黃體沒有退化，最可能是胚胎分泌 hCG 維持黃體。'},
+  {q:'抽血測得某女性 FSH、LH 很低，黃體素很高，子宮內膜厚且富含分泌腺體。她最可能處於月經週期的哪一階段？',o:['月經期','濾泡期前段','黃體期（分泌期）','排卵當天'],a:2,e:'黃體期黃體大量分泌黃體素，內膜進入分泌期；黃體素與雌激素負回饋抑制 FSH、LH，所以兩者偏低。'},
+  {q:'健美選手長期注射合成類固醇（作用類似睪固酮），常見精子數減少、睪丸萎縮。下列推論過程何者正確？',o:['類固醇直接殺死精子','類固醇使 FSH、LH 增加，睪丸過度工作而萎縮','類固醇阻塞輸精管','類固醇負回饋抑制 GnRH、FSH、LH，精子形成與間質細胞活性下降'],a:3,e:'外加的雄性激素使下視丘與腦垂腺「以為」睪固酮夠多，負回饋減少 GnRH、FSH、LH，睪丸失去刺激而萎縮、精子減少。'},
+  {q:'關於月經的成因，下列敘述何者正確？',o:['月經是排卵時卵泡破裂流出的血','黃體退化使黃體素與雌激素驟降，子宮內膜失去支持而剝落','FSH 升高直接使子宮內膜剝落','月經期間雌激素達到最高峰'],a:1,e:'未受精時黃體約 14 天後退化，兩種卵巢激素下降，內膜剝落出血；月經通常在排卵後約 14 天發生，月經期雌激素很低。'}],
+ s4:[
+  {q:'受精卵經過 5 次卵裂後，細胞數與胚胎總體積的變化為何？',o:['32 個細胞，總體積變為 32 倍','10 個細胞，總體積不變','25 個細胞，總體積變大','32 個細胞，總體積幾乎不變'],a:3,e:'每次卵裂細胞數加倍：2⁵ = 32。卵裂時細胞幾乎不生長，所以總體積幾乎不變，細胞越分越小。'},
+  {q:'驗孕試紙檢測的是尿液中的哪一種激素？',o:['黃體素','hCG','LH','催產素'],a:1,e:'著床後滋胚層分泌人類絨毛膜促性腺激素（hCG），出現在母體血液與尿液中；驗孕試紙利用抗體專一性偵測它。'},
+  {q:'囊胚中，將來發育成胎兒本體的是哪一部分？',o:['內細胞團','滋胚層','透明帶','放射冠'],a:0,e:'內細胞團發育成胎兒（胚胎幹細胞取自這裡）；滋胚層發育成胎盤的胚胎部分（絨毛膜），並分泌 hCG。'},
+  {q:'下列哪一個事件在時間上最晚發生？',o:['卵裂','排卵','著床','囊胚形成'],a:2,e:'順序：排卵 → 受精 → 卵裂 → 桑椹胚 → 囊胚（第 5 天）→ 著床（第 6～7 天開始）。'},
+  {q:'精子進入卵後，卵釋放皮質顆粒使透明帶變硬。若這個機制失效，最可能發生什麼結果？',o:['卵無法完成減數分裂 II','多個精子進入，受精卵染色體數異常，通常無法正常發育','精子無法進行頂體反應','受精卵立刻著床'],a:1,e:'這是「阻止多精入卵」的緩慢阻止；失效時多精入卵，受精卵染色體套數過多，通常無法正常發育。'},
+  {q:'某孕婦懷孕第 6 週時黃體被破壞，醫師立即補充黃體素；若是懷孕第 5 個月才發生，通常不需補充。原因是？',o:['第 5 個月時胎盤已能自行分泌足量黃體素與雌激素','第 5 個月時胎兒已不需要子宮內膜','第 6 週時 hCG 還沒出現','黃體素只在懷孕早期有作用'],a:0,e:'約第 3 個月後胎盤取代黃體分泌黃體素與雌激素；第 6 週時仍依賴黃體，黃體素下降會使內膜剝落而流產。'},
+  {q:'某女性週期 28 天，在第 9 天有性行為。若精子在生殖道最長存活 5 天、卵排出後約 1 天內具受精能力，下列判斷何者正確？',o:['第 9 天距排卵超過 3 天，一定不會受孕','只有排卵當天的性行為才會受孕','精子最晚存活到第 14 天，與第 14 天排出的卵可能相遇，仍有受孕可能','第 9 天正值月經期，不可能受孕'],a:2,e:'精子在第 9 天進入，最長可活到第 14 天，排卵約在第 14 天，兩者可能相遇，所以仍可能受孕——這也是安全期法失敗率高的原因。'},
+  {q:'同卵雙胞胎與異卵雙胞胎的比較，下列敘述何者正確？',o:['同卵雙胞胎來自兩個卵與兩個精子','異卵雙胞胎性別一定相同','同卵雙胞胎的指紋完全相同','同卵雙胞胎由一個受精卵在早期胚胎時分成兩個'],a:3,e:'同卵：1 個受精卵分裂成 2 個胚胎，遺傳幾乎相同、性別相同，但指紋受子宮內環境影響而不同；異卵：2 個卵分別受精，性別可同可不同。'}],
+ s5:[
+  {q:'人體的神經系統由哪一個胚層發育而來？',o:['中胚層','內胚層','外胚層','滋胚層'],a:2,e:'外胚層內凹形成神經管，發育成腦與脊髓；表皮、毛髮、水晶體也來自外胚層。'},
+  {q:'下列哪一個構造來自內胚層？',o:['肝臟','心臟','骨骼','腎臟'],a:0,e:'內胚層形成消化道與呼吸道的內襯、肝、胰等；心臟、骨骼、腎臟都來自中胚層。'},
+  {q:'在雞蛋中，負責儲存胚胎含氮廢物（尿酸）的胚外膜是？',o:['羊膜','卵黃囊','絨毛膜','尿囊'],a:3,e:'鳥類胚胎排出不溶於水、毒性低的尿酸，儲存在尿囊中；尿囊也和絨毛膜一起進行氣體交換。'},
+  {q:'人體的神經細胞與肌肉細胞形態功能差很多，主要原因是？',o:['兩者含有的 DNA 不同','兩者表現（打開）的基因不同','肌肉細胞的染色體比較多','神經細胞來自內胚層'],a:1,e:'同一個受精卵分裂來的體細胞 DNA 幾乎相同，細胞分化是因為表現的基因不同，合成的蛋白質不同。'},
+  {q:'醫師建議「計畫懷孕」的女性就開始補充葉酸，而不是等確定懷孕後才補充。最主要的理由是？',o:['神經管約在懷孕第 4 週閉合，此時許多人還不知道自己懷孕','葉酸只能在懷孕前被吸收','葉酸可以增加排卵數','葉酸會使胎盤提早形成'],a:0,e:'神經管閉合不全會造成脊柱裂等缺陷；它在懷孕第 4 週左右就形成，等發現懷孕再補充往往來不及。'},
+  {q:'孕婦在懷孕第 4～8 週服用某些藥物，比第 30 週服用更容易造成胎兒構造畸形。下列解釋何者最恰當？',o:['第 30 週胎盤可擋住所有藥物','第 4～8 週胎兒還沒有血液','第 4～8 週是器官形成期，細胞正快速分化成各器官','第 30 週胎兒已停止生長'],a:2,e:'第 3～8 週器官形成期受干擾最容易造成構造缺陷；之後器官已形成，影響多為生長或功能，胎盤也擋不住許多藥物。'},
+  {q:'下列哪一組動物的卵屬於「羊膜卵」？',o:['青蛙、鮭魚','蜥蜴、鴿子','蝌蚪、鯉魚','海星、珊瑚'],a:1,e:'羊膜卵有卵殼與羊膜等四種胚外膜，是爬蟲類與鳥類能在陸地繁殖的關鍵；魚類、兩生類的卵沒有羊膜，須在水中或潮濕處發育。'},
+  {q:'胎兒手指之間原本有蹼狀組織，後來消失使手指分開。這主要是哪一種發育現象？',o:['細胞分裂加速','誘導作用','卵裂','細胞凋亡'],a:3,e:'發育中部分細胞依程式死亡（細胞凋亡），塑造器官形狀；誘導作用是一群細胞影響鄰近細胞的發育方向（如脊索誘導神經管）。'}],
+ s6:[
+  {q:'胎盤是由哪兩個構造共同組成的？',o:['羊膜與卵黃囊','胚胎的絨毛膜與母體的子宮內膜','臍帶與尿囊','黃體與子宮頸'],a:1,e:'滋胚層發育成絨毛膜，長出絨毛伸入子宮內膜，兩者共同形成胎盤。'},
+  {q:'臍帶中含氧量較高的血管是？',o:['臍動脈','兩條臍動脈都一樣','肺靜脈','臍靜脈'],a:3,e:'臍靜脈由胎盤流回胎兒，含較多 O₂ 與養分；2 條臍動脈由胎兒流向胎盤，含較多 CO₂。命名依「離開心臟或回到心臟」，不是依含氧量。'},
+  {q:'分娩時，催產素使子宮收縮的調節方式屬於？',o:['正回饋','負回饋','拮抗作用','神經反射，不涉及激素'],a:0,e:'胎頭壓迫子宮頸 → 下視丘 → 腦垂腺後葉釋放催產素 → 子宮收縮更強 → 壓迫更大……直到胎兒產出，屬正回饋。'},
+  {q:'下列哪一種避孕方法同時能降低性傳染病的風險？',o:['口服避孕藥','子宮內避孕器','保險套','輸卵管結紮'],a:2,e:'只有保險套能阻隔精液與體液接觸，降低病原體傳播；其他方法只影響排卵、著床或配子通道。'},
+  {q:'母親 O 型、胎兒 A 型，懷孕期間一般不會發生嚴重的血液凝集。下列解釋何者最恰當？',o:['胎兒的紅血球沒有抗原','母親體內沒有抗 A 抗體','胎盤會分解所有抗體','母胎血液在胎盤中不直接混合，且天然的抗 A、抗 B 抗體主要是 IgM，分子大、不易通過胎盤'],a:3,e:'紅血球不會跨過胎盤；能通過胎盤的是 IgG，ABO 天然抗體以 IgM 為主，所以一般不造成嚴重凝集。'},
+  {q:'輸精管結紮後，下列哪一項會改變？',o:['精液中的精子數量','血液中的睪固酮濃度','鬍鬚、喉結等第二性徵','射精的能力'],a:0,e:'輸精管被切斷，精子無法進入精液；睪固酮由間質細胞分泌經血液運送，第二性徵與射精都不受影響（精液主要來自儲精囊與攝護腺）。'},
+  {q:'口服避孕藥含雌激素與黃體素，其主要避孕原理最接近月經週期中的哪一個狀態？',o:['濾泡期前段，FSH 上升','黃體期，高濃度黃體素與雌激素負回饋抑制 FSH、LH','排卵前，雌激素正回饋造成 LH 高峰','月經期，激素濃度都很低'],a:1,e:'持續的雌激素與黃體素負回饋抑制 GnRH、FSH、LH，濾泡無法成熟，也沒有 LH 高峰，因此不排卵——就像一直停在黃體期。'},
+  {q:'試管嬰兒療程中，將胚胎植入子宮後常補充黃體素。其主要目的為何？',o:['促進更多濾泡成熟','引發 LH 高峰','維持子宮內膜增厚並抑制子宮收縮，有利著床與維持懷孕','促進子宮收縮幫助胚胎進入'],a:2,e:'黃體素使內膜維持分泌期狀態並抑制子宮收縮；促排卵與取卵可能影響黃體功能，所以需額外補充。'}]
+};
+function buildQuiz(root){
+  const qs=QUIZ[root.dataset.quiz];let score=0,done=0;
+  root.innerHTML=qs.map((it,k)=>`<div class="q" data-k="${k}"><p class="qt"><b>Q${k+1}</b>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div><p class="exp"></p></div>`).join('')
+    +`<div class="q-foot"><span class="score">得分 0 / ${qs.length}</span><button class="btn" data-reset>重新作答</button></div>`;
+  $$('.q',root).forEach(qd=>{const it=qs[qd.dataset.k];
+    $$('.opt',qd).forEach(b=>b.onclick=()=>{if(qd.classList.contains('answered'))return;qd.classList.add('answered');
+      const ok=+b.dataset.j===it.a;b.classList.add(ok?'right':'wrong');$$('.opt',qd)[it.a].classList.add('right');
+      const ex=$('.exp',qd);ex.textContent=(ok?'✔ 答對了！':'✘ 正解是 '+'ABCD'[it.a]+'。')+' '+it.e;ex.classList.add(ok?'ok':'no');
+      if(ok)score++;done++;$('.score',root).textContent=`得分 ${score} / ${qs.length}`+(done===qs.length&&score===qs.length?'  🎉 全對！':'');});});
+  $('[data-reset]',root).onclick=()=>buildQuiz(root);
+}
+$$('.quiz').forEach(buildQuiz);
+
+/* ================= shared bio helpers ================= */
+const COL={cyan:'#36e0ff',yellow:'#ffd84d',pink:'#ff7aa8',orange:'#ff9f43',green:'#3ee08f',red:'#ff5a5a',mute:'#9fb6d9',ink:'#e8f1ff',blue:'#5a8cff',dark:'#06142b',vein:'#4a78d8',art:'#e0475a'};
+const fx=(v,d=2)=>(Math.round(v*10**d)/10**d).toFixed(d).replace('-','−');
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+function segT(box,attr,cb){$$('button[data-'+attr+']',box).forEach(b=>b.onclick=()=>{$$('button[data-'+attr+']',box).forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset[attr],b);});}
+function setSeg(box,attr,val){$$('button[data-'+attr+']',box).forEach(x=>x.classList.toggle('on',x.dataset[attr]===val));}
+function arrow(g,x1,y1,x2,y2,color,w=3){el('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-linecap':'round'},g);
+  const a=Math.atan2(y2-y1,x2-x1),s=7+w;el('path',{d:`M${x2},${y2} L${x2-s*Math.cos(a-0.45)},${y2-s*Math.sin(a-0.45)} L${x2-s*Math.cos(a+0.45)},${y2-s*Math.sin(a+0.45)} Z`,fill:color},g);}
+function box(g,x,y,w,h,label,opt={}){el('rect',{x,y,width:w,height:h,rx:opt.rx??8,fill:opt.fill||'rgba(15,44,92,.9)',stroke:opt.stroke||'rgba(120,190,255,.35)','stroke-width':opt.sw||1.5},g);
+  if(label!==undefined){const lines=String(label).split('\n');lines.forEach((s,i)=>txt(g,x+w/2,y+h/2+(i-(lines.length-1)/2)*15,s,opt.cls||'lbl sm'));}}
+
+
+function tabSwitch(segId,map,onShow){segT($(segId),'tab',v=>{Object.entries(map).forEach(([k,id])=>$(id).hidden=k!==v);onShow&&onShow(v);});}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function line(g,x1,y1,x2,y2,stroke,w=1.5,dash){const a={x1,y1,x2,y2,stroke,'stroke-width':w};if(dash)a['stroke-dasharray']=dash;return el('line',a,g);}
+function pathOf(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');}
+
+/* ================= V1: asexual vs sexual population ================= */
+(function(){
+  const svg=$('#v1'),out=$('#v1out');
+  const GC=['#36e0ff','#ffd84d','#ff7aa8','#3ee08f','#ff9f43','#b48cff','#ff5a5a','#9fb6d9'];
+  const MAX=2000;let R,asex,sex,gen,log;
+  function reset(){R=rng(Date.now()%100000);asex=[0,0,0,0];sex=[0,3,5,6];gen=0;log='兩個族群各從 4 個個體開始。無性族群全部是同一個基因型（藍色）；有性族群有 4 種基因型。';draw();}
+  function next(){
+    if(gen>=8){log='已到第 8 代，請按「重新開始」。';draw();return;}
+    gen++;
+    const na=Math.min(MAX,asex.length*2);asex=new Array(na).fill(asex.length?asex[0]:0);if(!na)asex=[];
+    const ns=Math.min(MAX,Math.round(sex.length*1.5));const nx=[];
+    if(sex.length>=2)for(let i=0;i<ns;i++)nx.push(Math.floor(R()*8));
+    sex=nx;log=`第 ${gen} 代：無性族群 ×2，有性族群 ×1.5（只有雌性生產）。`;draw();}
+  function disease(){
+    if($('#v1stable').checked){log='目前設定為穩定環境，不出現病害。';draw();return;}
+    const a=Math.floor(R()*8);let b=Math.floor(R()*7);if(b>=a)b++;const ok=[a,b];
+    const before=[asex.length,sex.length];
+    asex=asex.filter(g=>ok.includes(g));sex=sex.filter(g=>ok.includes(g));
+    log=`☣ 新病害！只有 <span style="color:${GC[a]}">●</span> 與 <span style="color:${GC[b]}">●</span> 兩種基因型能抵抗。無性族群 ${before[0]} → <b>${asex.length}</b>；有性族群 ${before[1]} → <b>${sex.length}</b>。`
+      +(asex.length===0&&before[0]>0?' 無性族群全軍覆沒：大家的基因都一樣，一個不行就全部不行。':'')
+      +(asex.length>0&&before[0]>0?' 這次病害剛好抵抗得了無性族群的基因型，所以全部存活——但這只是運氣：每次病害，無性族群存活的機率只有 2/8 = 25%，有性族群只要還有任何一個抵抗型個體就能延續。':'');
+    draw();}
+  function panel(x,title,pop,color){
+    el('rect',{x,y:8,width:248,height:262,rx:12,fill:'rgba(15,44,92,.5)',stroke:'rgba(120,190,255,.25)'},svg);
+    txt(svg,x+124,28,title,'lbl');
+    const show=Math.min(pop.length,120);
+    for(let i=0;i<show;i++){const cx=x+18+(i%12)*19.3,cy=56+Math.floor(i/12)*20;el('circle',{cx,cy,r:7,fill:GC[pop[i]],stroke:'#06142b','stroke-width':1},svg);}
+    if(pop.length>show)txt(svg,x+124,258,`（只畫前 120 個，共 ${pop.length} 個）`,'lbl sm');
+    if(!pop.length)txt(svg,x+124,140,'族群滅絕','lbl');
+    const kinds=new Set(pop).size;
+    txt(svg,x+124,296,`個體 ${pop.length}　基因型 ${kinds} 種`,'lbl sm');
+    el('rect',{x:x+24,y:306,width:200*Math.min(1,pop.length/600),height:10,rx:4,fill:color},svg);
+  }
+  function draw(){clear(svg);panel(6,'無性生殖族群',asex,COL.cyan);panel(266,'有性生殖族群',sex,COL.pink);
+    out.innerHTML=`<span class="big">第 ${gen} 代</span>　${log}<br><span class="hint" style="margin:0">試試看：先繁殖 3～4 代（無性族群成長較快），再按「新病害來襲」，比較哪個族群比較可能留下後代。</span>`;}
+  $('#v1next').onclick=next;$('#v1dis').onclick=disease;$('#v1reset').onclick=reset;
+  reset();
+})();
+
+/* ================= V2: gametogenesis stepper & sperm path ================= */
+(function(){
+  const svg=$('#v2'),out=$('#v2out');let kind='sp',step=0,N=100,tab='gam';
+  const STEPS={sp:[
+    {n:'精原細胞（2n = 46）',d:'在睪丸的曲細精管中以有絲分裂增殖，青春期開始後持續一生。'},
+    {n:'初級精母細胞（2n = 46）',d:'DNA 複製完成，準備進入減數分裂。'},
+    {n:'減數分裂 I → 2 個次級精母細胞（n = 23）',d:'同源染色體分開，染色體數減半；細胞質平均分配。'},
+    {n:'減數分裂 II → 4 個精細胞（n = 23）',d:'染色分體分開，得到 4 個大小相同的精細胞。'},
+    {n:'變形 → 4 個精子（n = 23）',d:'形成頭部（細胞核＋頂體）、中段（粒線體）、尾部（鞭毛），再到副睪成熟。'}],
+   oo:[
+    {n:'卵原細胞（2n = 46）',d:'胎兒時期在卵巢中以有絲分裂增殖；出生後不再增加。'},
+    {n:'初級卵母細胞（2n = 46）',d:'停在減數分裂 I 前期，一停就是十幾到幾十年，直到青春期後的某次週期。'},
+    {n:'減數分裂 I → 次級卵母細胞（n）＋ 第一極體',d:'細胞質不平均分配：次級卵母細胞很大，極體很小。排卵時排出的就是這個次級卵母細胞（停在減數分裂 II 中期）。'},
+    {n:'精子進入 → 完成減數分裂 II',d:'受精才觸發減數分裂 II，放出第二極體；第一極體也可能再分裂。'},
+    {n:'1 個卵（n = 23）＋ 2～3 個極體',d:'極體細胞質很少，最後退化。卵保留大部分細胞質與養分，供早期胚胎使用。'}]};
+  function cell(g,x,y,r,color,label,sub){el('circle',{cx:x,cy:y,r,fill:color,'fill-opacity':.25,stroke:color,'stroke-width':2.5},g);el('circle',{cx:x,cy:y,r:Math.max(3,r*.32),fill:color},g);if(label)txt(g,x,y+r+13,label,'lbl sm');if(sub)txt(g,x,y+r+28,sub,'lbl sm');}
+  function sperm(g,x,y,color){el('ellipse',{cx:x,cy:y,rx:9,ry:6,fill:color},g);el('path',{d:`M${x+9},${y} q10,-8 20,0 t20,0`,stroke:color,'stroke-width':2,fill:'none'},g);}
+  function drawGam(){clear(svg);const S=STEPS[kind];const c=kind==='sp'?COL.cyan:COL.pink;
+    const lv=[40,105,175,250];
+    txt(svg,260,18,(kind==='sp'?'精子形成（睪丸曲細精管）':'卵子形成（卵巢 → 輸卵管）')+`　步驟 ${step+1} / 5`,'lbl');
+    const show=k=>step>=k;
+    if(kind==='sp'){
+      cell(svg,260,lv[0]+10,16,c,'精原細胞 2n');
+      if(show(1)){arrow(svg,260,lv[0]+30,260,lv[1]-14,COL.mute,2);cell(svg,260,lv[1]+6,20,c,'初級精母細胞 2n');}
+      if(show(2)){[150,370].forEach(x=>{arrow(svg,260,lv[1]+28,x,lv[2]-18,COL.mute,2);cell(svg,x,lv[2],15,c,'次級精母 n');});}
+      if(show(3)){[95,205,315,425].forEach((x,i)=>{arrow(svg,i<2?150:370,lv[2]+18,x,lv[3]-14,COL.mute,2);if(step===3)cell(svg,x,lv[3],11,c,'精細胞 n');else sperm(svg,x-14,lv[3],c);});
+        if(step===4)[95,205,315,425].forEach(x=>txt(svg,x,lv[3]+22,'精子 n','lbl sm'));}
+    }else{
+      cell(svg,260,lv[0]+10,16,c,'卵原細胞 2n');
+      if(show(1)){arrow(svg,260,lv[0]+30,260,lv[1]-18,COL.mute,2);cell(svg,260,lv[1]+8,24,c);txt(svg,292,lv[1]+2,'初級卵母細胞 2n','lbl sm','start');txt(svg,292,lv[1]+18,'（停在減數分裂 I 前期）','lbl sm','start');}
+      if(show(2)){arrow(svg,250,lv[1]+34,190,lv[2]-30,COL.mute,2);arrow(svg,280,lv[1]+34,390,lv[2]-8,COL.mute,2);
+        cell(svg,190,lv[2],30,c,step===2?'次級卵母細胞 n（排卵）':'');cell(svg,390,lv[2],7,COL.mute,'第一極體');}
+      if(show(3)){sperm(svg,108,lv[2]-30,COL.cyan);txt(svg,95,lv[2]-50,'精子進入','lbl sm');
+        arrow(svg,190,lv[2]+34,190,lv[3]-34,COL.mute,2);arrow(svg,215,lv[2]+20,330,lv[3]-6,COL.mute,2);
+        cell(svg,190,lv[3]+2,32,c,step===4?'卵 n（與精核結合 → 2n 受精卵）':'完成減數分裂 II');cell(svg,330,lv[3]+2,6,COL.mute,'第二極體');
+        if(step===4){arrow(svg,390,lv[2]+12,430,lv[3]-6,COL.mute,1.5);arrow(svg,390,lv[2]+12,470,lv[3]-6,COL.mute,1.5);cell(svg,430,lv[3]+2,5,COL.mute,'');cell(svg,470,lv[3]+2,5,COL.mute,'');txt(svg,450,lv[3]+22,'（第一極體可能再分裂）','lbl sm');}}
+    }
+    const s=S[step];const many=kind==='sp'?N*4:N;
+    out.innerHTML=`<span class="big ${kind==='sp'?'c':'p'}">${s.n}</span><br>${s.d}<br>`+
+      `<b>${N}</b> 個初級${kind==='sp'?'精':'卵'}母細胞 → 最多 <b class="y">${many}</b> 個${kind==='sp'?'精子':'卵'}`+(kind==='sp'?'（每個 → 4 個）':'（每個 → 1 個卵 + 極體）')+`；對照：${kind==='sp'?`同數目的初級卵母細胞只得 ${N} 個卵`:`同數目的初級精母細胞可得 ${N*4} 個精子`}。`;}
+  /* path */
+  const P=$('#v2p');const ORG=[
+    {n:'睪丸',x:70,y:250,d:'曲細精管產生精子；間質細胞分泌睪固酮（經血液運送）。位於陰囊，溫度比體溫低約 2～3 °C。'},
+    {n:'副睪',x:150,y:205,d:'儲存精子，精子在此成熟並獲得運動能力。'},
+    {n:'輸精管',x:235,y:120,d:'把精子由副睪送往尿道；輸精管結紮就是切斷這裡。'},
+    {n:'儲精囊',x:330,y:60,d:'分泌含果糖的黏液，提供精子能量，是精液的主要成分。'},
+    {n:'攝護腺',x:350,y:150,d:'分泌鹼性液體，中和陰道的酸性環境。'},
+    {n:'尿道球腺',x:390,y:215,d:'分泌黏液，潤滑並中和尿道中殘留的酸性尿液。'},
+    {n:'尿道',x:455,y:270,d:'精液與尿液的共同通道，經陰莖排出體外。'}];
+  const route=[[70,250],[150,205],[235,120],[300,95],[350,150],[400,200],[455,270],[505,300]];
+  let anim=null,org=null;
+  function drawPath(pos){clear(P);const cut=$('#v2cut').checked;
+    el('path',{d:pathOf(route),stroke:'rgba(120,190,255,.45)','stroke-width':12,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},P);
+    line(P,330,72,300,95,'rgba(255,216,77,.6)',6);line(P,390,215,400,205,'rgba(255,216,77,.6)',6);
+    ORG.forEach((o,i)=>{const on=org===i;el('circle',{cx:o.x,cy:o.y,r:on?24:19,fill:on?'rgba(54,224,255,.35)':'rgba(15,44,92,.95)',stroke:on?COL.cyan:'rgba(120,190,255,.6)','stroke-width':2},P);txt(P,o.x,o.y-(i===3?30:32)*(i===0?-1.6:1),o.n,'lbl sm');});
+    if(cut){const cx=268,cy=106;line(P,cx-12,cy-12,cx+12,cy+12,COL.red,4);line(P,cx-12,cy+12,cx+12,cy-12,COL.red,4);txt(P,cx+16,cy+30,'結紮','lbl sm');}
+    txt(P,505,288,'體外','lbl sm');
+    if(pos!=null){const seg=Math.min(route.length-2,Math.floor(pos)),u=pos-seg;const a=route[seg],b=route[seg+1];sperm(P,a[0]+(b[0]-a[0])*u-14,a[1]+(b[1]-a[1])*u,COL.cyan);}
+  }
+  function go(){if(anim)cancelAnimationFrame(anim);const cut=$('#v2cut').checked;const stop=cut?2.4:route.length-1;let t0=null;
+    const f=ts=>{if(!t0)t0=ts;const pos=Math.min(stop,(ts-t0)/700);drawPath(pos);
+      if(pos<stop)anim=requestAnimationFrame(f);else{anim=null;out.innerHTML=cut?'<b class="r">精子被擋在結紮處</b>：無法進入精液，最後被分解吸收。但儲精囊、攝護腺的分泌物照常形成精液，所以仍可射精；睪固酮經血液運送，第二性徵不受影響。':'<b class="g">精子排出體外</b>：睪丸 → 副睪 → 輸精管 → 尿道 → 體外；沿途加入儲精囊、攝護腺、尿道球腺的分泌物形成精液。';}};
+    anim=requestAnimationFrame(f);}
+  function showOrg(i){org=i;setSeg($('#v2org'),'org',String(i));drawPath();out.innerHTML=`<span class="big c">${ORG[i].n}</span>　${ORG[i].d}`;}
+  segT($('#v2kind'),'kind',v=>{kind=v;step=0;drawGam();});
+  $('#v2step').onclick=()=>{step=Math.min(4,step+1);drawGam();};$('#v2prev').onclick=()=>{step=Math.max(0,step-1);drawGam();};
+  $('#v2n').oninput=e=>{N=+e.target.value;$('#v2nv').textContent=N;drawGam();};$('#v2nv').textContent=N;
+  segT($('#v2org'),'org',v=>showOrg(+v));$('#v2go').onclick=go;$('#v2cut').onchange=()=>drawPath();
+  tabSwitch('#v2tabs',{gam:'#v2gam',path:'#v2path'},v=>{tab=v;if(v==='gam')drawGam();else{drawPath();out.innerHTML='點器官按鈕看功能，或按「精子出發」看精子的路線；勾選「輸精管結紮」比較差異。';}});
+  drawGam();
+})();
+
+/* ================= V3: menstrual cycle dashboard ================= */
+(function(){
+  const svg=$('#v3'),out=$('#v3out');let L=28,day=14,mode='normal';
+  const X0=70,X1=505,xs=d=>X0+(X1-X0)*(d-1)/(L-1);
+  const G=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  function H(d){const O=L-14;let F,LH,E,Pg,En,T,hcg=0;
+    F=.25+.3*G(d,3,2.5)+.25*G(d,O,.8)+.25*G(d,L+2,2.2);
+    LH=.18+.82*G(d,O-.3,.8);
+    E=.15+.75*G(d,O-1.5,2.3)+.35*G(d,O+7,3);
+    Pg=.05+.9*G(d,O+7,3.2);
+    if(d<=5)En=.9-.7*(d-1)/4;else if(d<=O)En=.2+.4*(d-5)/(O-5);else En=Math.min(1,.6+.4*(d-O)/7);
+    if(d>L-1)En=Math.max(.3,1-(d-(L-1))*.7);
+    T=d<=O?36.3:(d<O+1.5?36.3+.4*(d-O)/1.5:36.7);if(d>=L)T=36.4;
+    if(mode==='preg'){if(d>O+6){hcg=Math.min(1,(d-O-6)/5);}if(d>=O+7){Pg=Math.max(Pg,.9);E=Math.max(E,.6);F=Math.min(F,.25);En=1;T=36.7;}}
+    if(mode==='pill'){F=.15;LH=.15;E=.12;Pg=.05;En=.35;T=36.3;}
+    if(mode==='nopit'){F=.02;LH=.02;E=.05;Pg=.03;En=.12;T=36.3;}
+    return{F,LH,E,Pg,En,T,hcg};}
+  const tracks=[{y0:30,h:70,lbl:'腦垂腺',keys:[['F',COL.green,'FSH'],['LH',COL.yellow,'LH']]},
+    {y0:125,h:70,lbl:'卵巢',keys:[['E',COL.pink,'雌激素'],['Pg',COL.orange,'黃體素'],['hcg',COL.cyan,'hCG']]},
+    {y0:220,h:55,lbl:'子宮內膜',keys:[['En','#e0475a','內膜厚度']]},
+    {y0:300,h:40,lbl:'基礎體溫',keys:[['T',COL.ink,'體溫']]}];
+  function draw(){clear(svg);const O=L-14;
+    const bands=[[1,5,'rgba(255,90,90,.12)','月經期'],[5,O-.5,'rgba(62,224,143,.07)','濾泡期／增生期'],[O-.5,O+.5,'rgba(255,216,77,.22)','排卵'],[O+.5,L,'rgba(255,159,67,.08)','黃體期／分泌期']];
+    const pregLate=mode==='preg';
+    bands.forEach(b=>{el('rect',{x:xs(b[0]),y:16,width:xs(b[1])-xs(b[0]),height:330,fill:b[2]},svg);});
+    if(mode==='normal'||mode==='preg'){txt(svg,(xs(1)+xs(5))/2,12,'月經','lbl sm');txt(svg,(xs(5)+xs(O))/2,12,'濾泡期','lbl sm');txt(svg,xs(O),12,'排卵','lbl sm');txt(svg,(xs(O+1)+xs(L))/2,12,pregLate?'黃體持續（懷孕）':'黃體期','lbl sm');}
+    tracks.forEach(tr=>{txt(svg,8,tr.y0+tr.h/2,tr.lbl,'lbl sm','start');line(svg,X0,tr.y0+tr.h,X1,tr.y0+tr.h,'rgba(120,190,255,.3)',1);
+      tr.keys.forEach(([k,c,name],ki)=>{if(k==='hcg'&&mode!=='preg')return;const pts=[];
+        for(let d=1;d<=L;d+=.25){const v=H(d)[k];const yy=k==='T'?tr.y0+tr.h-(v-36.1)/0.8*tr.h:tr.y0+tr.h-v*tr.h;pts.push([xs(d),yy]);}
+        if(k==='En'){el('path',{d:pathOf(pts)+` L${X1},${tr.y0+tr.h} L${X0},${tr.y0+tr.h} Z`,fill:'rgba(224,71,90,.35)',stroke:c,'stroke-width':2},svg);}
+        else el('path',{d:pathOf(pts),fill:'none',stroke:c,'stroke-width':2.5},svg);
+        txt(svg,X1-4-ki*62,tr.y0+6,name,'lbl sm','end').style.setProperty('fill',c);});});
+    for(let d=1;d<=L;d++)if(d===1||d%7===0||d===L||d===O)txt(svg,xs(d),358,String(d),'lbl sm');
+    txt(svg,X1,374,'（天）','lbl sm','end');
+    const g=el('g',{style:'cursor:ew-resize'},svg);line(g,xs(day),16,xs(day),346,COL.cyan,2.5);el('rect',{x:xs(day)-10,y:16,width:20,height:330,fill:'transparent'},g);
+    el('circle',{cx:xs(day),cy:346,r:7,class:'handle'},g);
+    drag(svg,g,p=>{const d=clamp(Math.round(1+(p.x-X0)/(X1-X0)*(L-1)),1,L);if(d!==day){day=d;$('#v3d').value=d;sync();}});
+    readout();}
+  function readout(){const O=L-14,h=H(day);let ov,ut,fb;
+    if(mode==='pill'){ov='濾泡不成熟、不排卵';ut='內膜維持較薄';fb='藥物中的雌激素與黃體素持續<b>負回饋</b>抑制 GnRH、FSH、LH，<b>沒有 LH 高峰</b>，所以不排卵。';}
+    else if(mode==='nopit'){ov='沒有濾泡發育';ut='內膜不增厚、沒有月經';fb='沒有 FSH、LH，卵巢不分泌雌激素與黃體素，整個週期停止。';}
+    else{
+      ov=day<O?'濾泡期：FSH 使濾泡發育，濾泡分泌雌激素':day===O?'<b class="y">排卵</b>：LH 高峰後，成熟濾泡排出次級卵母細胞':'黃體期：濾泡剩餘部分形成黃體，分泌黃體素與雌激素';
+      ut=day<=5?'月經期：內膜剝落出血':day<=O?'增生期：雌激素使內膜增厚':'分泌期：黃體素使內膜更厚、腺體分泌，準備著床';
+      fb=day<=O-3?'雌激素濃度還不高 → 對 FSH、LH 是<b>負回饋</b>':day<O?'雌激素持續高濃度 → 轉為<b class="y">正回饋</b>，即將出現 LH 高峰':day===O?'<b class="y">正回饋</b>造成 LH 高峰 → 約 1 天內排卵':'黃體素＋雌激素 → <b>負回饋</b>抑制 FSH、LH，不會再排卵';
+      if(mode==='preg'&&day>O+6){ut='內膜維持，<b>不會來月經</b>';fb='著床後滋胚層分泌 <b class="c">hCG</b>，維持黃體繼續分泌黃體素（約第 3 個月後由胎盤接手）。';}
+      else if(day>=L-2&&mode==='normal'){ov='未受精：黃體退化';ut='黃體素下降，內膜即將剝落';fb='黃體素、雌激素驟降 → 負回饋解除，FSH 回升；內膜失去支持，下一次月經即將開始。';}}
+    out.innerHTML=`<span class="big">第 ${day} 天</span>（週期 ${L} 天，排卵約第 <b class="y">${L-14}</b> 天 = ${L} − 14）<br>卵巢：${ov}<br>子宮：${ut}<br>回饋：${fb}<br>基礎體溫約 <b>${h.T.toFixed(1)} °C</b>`;}
+  function sync(){$('#v3dv').textContent=day;$('#v3lv').textContent=L;draw();}
+  $('#v3d').oninput=e=>{day=+e.target.value;sync();};
+  $('#v3l').oninput=e=>{L=+e.target.value;$('#v3d').max=L;day=Math.min(day,L);$('#v3d').value=day;sync();};
+  segT($('#v3mode'),'mode',v=>{mode=v;sync();});
+  sync();
+})();
+
+/* ================= V4: 7-day journey & fertile window ================= */
+(function(){
+  const svg=$('#v4'),out=$('#v4out');let t=0,timer=null;
+  const tube=[[70,112],[110,92],[160,78],[215,84],[262,104],[300,132]];
+  function lenPos(path,f){const seg=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);seg.push(d);tot+=d;}
+    let r=f*tot;for(let i=0;i<seg.length;i++){if(r<=seg[i]){const u=r/seg[i];return[path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];}r-=seg[i];}return path[path.length-1];}
+  function stage(t,ect){
+    if(t<0.75)return{n:'受精卵（合子）',c:1,d:'在輸卵管上段（壺腹部）受精，2n = 46。'};
+    if(t<1.5)return{n:'卵裂：2 個細胞',c:2,d:'快速有絲分裂；細胞幾乎不生長。'};
+    if(t<2)return{n:'卵裂：4 個細胞',c:4,d:'細胞數加倍，總體積幾乎不變。'};
+    if(t<3)return{n:'卵裂：8 個細胞',c:8,d:'一邊卵裂，一邊被纖毛與肌肉收縮送往子宮。'};
+    if(t<4.5)return{n:'桑椹胚',c:16,d:'約 16～32 個細胞的實心球（第 3～4 天）。'+(ect?'':'到達子宮。')};
+    if(t<6)return{n:'囊胚',c:100,d:'中空球：外層滋胚層（將來的絨毛膜、胎盤）＋內細胞團（將來的胎兒）。'};
+    if(t<7.5)return{n:'開始著床',c:100,d:'囊胚脫離透明帶，滋胚層分泌酶侵入子宮內膜（第 6～7 天）。'};
+    return{n:'著床中，分泌 hCG',c:100,d:'滋胚層分泌 hCG 維持黃體 → 黃體素持續 → 不來月經；約第 2 週末著床完成。'};}
+  function embryo(g,cx,cy,R,s){el('circle',{cx,cy,r:R,fill:'rgba(255,122,168,.18)',stroke:COL.pink,'stroke-width':2},g);
+    if(s.c===1){el('circle',{cx:cx-8,cy,r:R*.22,fill:'rgba(255,216,77,.8)'},g);el('circle',{cx:cx+8,cy,r:R*.22,fill:'rgba(54,224,255,.8)'},g);return;}
+    if(s.c<=16){const k=Math.ceil(Math.sqrt(s.c)),r=R*.86/k;for(let i=0;i<s.c;i++){const a=(i%k)-(k-1)/2,b=Math.floor(i/k)-(Math.ceil(s.c/k)-1)/2;el('circle',{cx:cx+a*2*r,cy:cy+b*2*r,r:r*.95,fill:'rgba(255,122,168,.55)',stroke:'#fff','stroke-width':.8},g);}return;}
+    for(let i=0;i<24;i++){const a=i/24*2*Math.PI;el('circle',{cx:cx+R*.82*Math.cos(a),cy:cy+R*.82*Math.sin(a),r:R*.13,fill:'rgba(255,159,67,.8)'},g);}
+    for(let i=0;i<7;i++)el('circle',{cx:cx-R*.35+(i%3)*R*.18,cy:cy-R*.45+Math.floor(i/3)*R*.16,r:R*.11,fill:'rgba(54,224,255,.85)'},g);}
+  function draw(){clear(svg);const ect=$('#v4ect').checked;
+    el('ellipse',{cx:48,cy:150,rx:30,ry:20,fill:'rgba(255,216,77,.2)',stroke:COL.yellow,'stroke-width':2},svg);txt(svg,48,182,'卵巢','lbl sm');
+    el('path',{d:pathOf(tube),stroke:'rgba(255,122,168,.55)','stroke-width':16,fill:'none','stroke-linecap':'round'},svg);
+    txt(svg,160,58,'輸卵管','lbl sm');txt(svg,120,120,'壺腹部（受精）','lbl sm');
+    el('path',{d:'M300,132 Q330,110 360,120 Q395,135 380,200 Q370,250 350,270 L330,270 Q310,250 300,200 Q290,160 300,132 Z',fill:'rgba(224,71,90,.18)',stroke:'#e0475a','stroke-width':2},svg);
+    el('path',{d:'M318,150 Q335,135 355,145 Q370,175 360,215',stroke:'rgba(224,71,90,.8)','stroke-width':6,fill:'none'},svg);
+    txt(svg,340,286,'子宮（內膜）','lbl sm');
+    if(ect){line(svg,248,88,256,110,COL.red,4);txt(svg,250,135,'阻塞','lbl sm');}
+    let pos;const tubeEnd=ect?0.72:1;
+    if(t<=4)pos=lenPos(tube,Math.min(tubeEnd,0.3+0.7*t/4));
+    else if(ect)pos=lenPos(tube,tubeEnd);
+    else{const u=Math.min(1,(t-4)/2.5);pos=[300+(352-300)*u,132+(180-132)*u];}
+    let s=stage(t,ect);if(ect&&t>=6)s={n:'在輸卵管著床',c:100,d:'囊胚被阻塞擋在輸卵管，滋胚層侵入輸卵管壁。'};el('circle',{cx:pos[0],cy:pos[1],r:7,fill:COL.yellow,stroke:'#fff','stroke-width':1.5},svg);
+    el('rect',{x:400,y:20,width:112,height:150,rx:10,fill:'rgba(15,44,92,.7)',stroke:'rgba(120,190,255,.3)'},svg);txt(svg,456,36,'放大','lbl sm');
+    embryo(svg,456,100,40,s);txt(svg,456,158,s.c>=100?'約 100 個以上':`${s.c} 個細胞`,'lbl sm');
+    const bars=[[1,'1'],[2,'2'],[4,'4'],[8,'8'],[16,'16']];
+    txt(svg,456,186,'卵裂：細胞數','lbl sm');
+    bars.forEach(([n,lab],i)=>{const x=404+i*22,h=Math.log2(n)*14+6;el('rect',{x,y:262-h,width:16,height:h,fill:s.c>=n?COL.cyan:'rgba(54,224,255,.2)'},svg);txt(svg,x+8,272,lab,'lbl sm');});
+    txt(svg,456,294,'總體積幾乎不變','lbl sm').style.setProperty('fill',COL.yellow);
+    let warn='';if(ect&&t>=6)warn='<br><b class="r">⚠ 子宮外孕</b>：囊胚無法到達子宮，在輸卵管著床；輸卵管無法承受胚胎長大，可能破裂大出血，需緊急就醫。';
+    out.innerHTML=`<span class="big">第 ${t} 天：${s.n}</span><br>${s.d}${warn}`;}
+  $('#v4t').oninput=e=>{t=+e.target.value;$('#v4tv').textContent=t;draw();};
+  $('#v4ect').onchange=draw;
+  $('#v4play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#v4play').textContent='▶ 播放';return;}if(t>=10)t=0;$('#v4play').textContent='⏸ 暫停';
+    timer=setInterval(()=>{t=Math.min(10,t+0.5);$('#v4t').value=t;$('#v4tv').textContent=t;draw();if(t>=10){clearInterval(timer);timer=null;$('#v4play').textContent='▶ 播放';}},450);};
+  /* window */
+  const W=$('#v4w');let L=28,S=3,pick=null;
+  function drawW(){clear(W);const O=L-14,lo=O-S,hi=O+1;const cw=Math.min(26,488/L),x0=(520-cw*L)/2;
+    txt(W,260,22,`週期 ${L} 天：排卵約第 ${O} 天；精子存活 ${S} 天 → 可能受孕的日子：第 ${lo}～${hi} 天`,'lbl sm');
+    for(let d=1;d<=L;d++){const x=x0+(d-1)*cw,inW=d>=lo&&d<=hi,isO=d===O,men=d<=5;
+      const r=el('rect',{x:x+1,y:60,width:cw-2,height:44,rx:4,fill:isO?'rgba(255,216,77,.75)':inW?'rgba(255,122,168,.5)':men?'rgba(255,90,90,.18)':'rgba(15,44,92,.9)',stroke:pick===d?COL.cyan:'rgba(120,190,255,.3)','stroke-width':pick===d?3:1,style:'cursor:pointer'},W);
+      r.addEventListener('click',()=>{pick=d;drawW();});
+      if(cw>=16||d%2===1)txt(W,x+cw/2,82,String(d),'lbl sm');}
+    const key=[['rgba(255,90,90,.35)','月經期'],['rgba(255,122,168,.6)','可能受孕'],['rgba(255,216,77,.8)','排卵日']];
+    key.forEach(([c,s],i)=>{el('rect',{x:60+i*150,y:122,width:16,height:16,fill:c},W);txt(W,82+i*150,131,s,'lbl sm','start');});
+    if(pick){const x=x0+(pick-1)*cw+cw/2,xe=x0+(Math.min(L,pick+S)-1)*cw+cw/2;
+      el('rect',{x:x-cw/2+2,y:170,width:Math.max(4,xe-x+cw-4),height:14,rx:7,fill:COL.cyan,'fill-opacity':.7},W);txt(W,x,200,'精子存活','lbl sm','start');
+      const ox=x0+(O-1)*cw+cw/2;el('rect',{x:ox-cw/2+2,y:220,width:cw*2-4,height:14,rx:7,fill:COL.yellow,'fill-opacity':.8},W);txt(W,ox,250,'卵可受精約 1 天','lbl sm','start');
+      const ok=pick>=lo&&pick<=hi;
+      out.innerHTML=`精子在第 <b>${pick}</b> 天進入，可存活到第 <b>${pick+S}</b> 天；卵在第 <b>${O}</b> 天排出、約到第 ${O+1} 天具受精能力。→ `+(ok?'<b class="p">兩者時間重疊，可能受孕。</b>':'<b class="g">時間不重疊，這個情境下不會受精。</b>')+'<br><span class="hint" style="margin:0">但排卵日每個月可能提前或延後，所以「安全期法」失敗率高，不建議當作主要避孕方法。</span>';}
+    else out.innerHTML='點日曆上的一天，模擬精子在那天進入生殖道。';}
+  $('#v4l').oninput=e=>{L=+e.target.value;$('#v4lv').textContent=L;if(pick>L)pick=null;drawW();};
+  $('#v4s').oninput=e=>{S=+e.target.value;$('#v4sv').textContent=S;drawW();};
+  $('#v4lv').textContent=L;$('#v4sv').textContent=S;$('#v4tv').textContent=t;
+  tabSwitch('#v4tabs',{trip:'#v4trip',win:'#v4win'},v=>{if(v==='trip')draw();else drawW();});
+  draw();
+})();
+
+/* ================= V5: germ layers, gene switches, egg membranes ================= */
+(function(){
+  const svg=$('#v5'),out=$('#v5out');
+  const LAY={ecto:{n:'外胚層',c:'#36e0ff'},meso:{n:'中胚層',c:'#ff7aa8'},endo:{n:'內胚層',c:'#ffd84d'}};
+  const ORG=[['大腦','ecto'],['脊髓','ecto'],['表皮','ecto'],['毛髮','ecto'],['水晶體','ecto'],['心臟','meso'],['血液','meso'],['骨骼','meso'],['骨骼肌','meso'],['腎臟','meso'],['真皮','meso'],['性腺','meso'],['肝','endo'],['胰','endo'],['肺泡上皮','endo'],['腸道內襯','endo'],['甲狀腺','endo'],['膀胱內襯','endo']];
+  let sel=null,placed={},tries=0,wrong=0;
+  function drawG(){clear(svg);
+    const cols=[['ecto',10],['meso',182],['endo',354]];
+    cols.forEach(([k,x])=>{const L=LAY[k];const g=el('g',{style:'cursor:pointer'},svg);
+      el('rect',{x,y:10,width:156,height:280,rx:12,fill:L.c,'fill-opacity':sel?.25:.12,stroke:L.c,'stroke-width':2},g);
+      txt(g,x+78,32,L.n,'lbl');
+      const items=Object.keys(placed).filter(o=>placed[o]===k);items.forEach((o,i)=>txt(g,x+78,62+i*24,o,'lbl sm'));
+      g.addEventListener('click',()=>choose(k));});}
+  function choose(k){if(!sel){out.innerHTML='請先點下方的一個器官。';return;}tries++;
+    const ans=ORG.find(o=>o[0]===sel)[1];
+    if(ans===k){placed[sel]=k;out.innerHTML=`<b class="g">✔ 正確</b>：${sel} 來自${LAY[k].n}。`+hint(k);sel=null;}
+    else{wrong++;out.innerHTML=`<b class="r">✘ 再想想</b>：${sel} 不是來自${LAY[k].n}。`;}
+    chips();drawG();
+    if(Object.keys(placed).length===ORG.length)out.innerHTML+=`<br><span class="big g">🎉 全部完成！</span>答錯 ${wrong} 次。`;}
+  function hint(k){return{ecto:'（外表與神經）',meso:'（中間的支撐與運輸：骨骼、肌肉、循環、排泄、生殖）',endo:'（內部管道的內襯與附屬腺體）'}[k];}
+  function chips(){const box=$('#v5org');box.innerHTML='';ORG.forEach(([o])=>{const b=document.createElement('button');b.textContent=o;
+      if(placed[o]){b.className='done';b.disabled=true;}else if(sel===o)b.className='sel';
+      b.onclick=()=>{sel=o;chips();drawG();out.innerHTML=`已選「${o}」，請點上方它所屬的胚層。`;};box.appendChild(b);});}
+  $('#v5reset').onclick=()=>{sel=null;placed={};tries=0;wrong=0;chips();drawG();out.innerHTML='18 個器官，看你能不能全部放對。';};
+  /* gene switch */
+  const G2=$('#v5g');const GENES=[['細胞呼吸酶（產生 ATP）','all'],['神經傳遞物質合成酶','nerve'],['肌肉收縮蛋白（肌凝蛋白）','muscle'],['血紅素','rbc'],['胰島素','beta'],['水晶體蛋白','lens']];
+  const CN={nerve:'神經細胞',muscle:'肌肉細胞',rbc:'紅血球前驅細胞',beta:'胰島 β 細胞',lens:'水晶體細胞'};
+  const ORIG={nerve:'外胚層',muscle:'中胚層',rbc:'中胚層',beta:'內胚層',lens:'外胚層'};let cell='nerve';
+  function drawGene(){clear(G2);txt(G2,260,20,`${CN[cell]}：DNA 和其他體細胞一樣，只是打開的基因不同`,'lbl sm');
+    el('rect',{x:30,y:40,width:460,height:26,rx:13,fill:'rgba(159,182,217,.25)',stroke:'rgba(159,182,217,.6)'},G2);
+    GENES.forEach(([n,w],i)=>{const on=w==='all'||w===cell;const x=40+i*76;
+      el('rect',{x,y:43,width:66,height:20,rx:6,fill:on?COL.green:'rgba(6,20,43,.9)',stroke:on?COL.green:'rgba(159,182,217,.5)'},G2);
+      txt(G2,x+33,53,on?'ON':'OFF','lbl sm').style.setProperty('fill',on?'#06142b':COL.mute);
+      const y=100+i*32;el('circle',{cx:50,cy:y,r:8,fill:on?COL.green:'rgba(159,182,217,.25)'},G2);
+      txt(G2,66,y,`${i+1}. ${n}`,'lbl sm','start').style.setProperty('fill',on?COL.ink:COL.mute);
+      txt(G2,470,y,on?'表現 → 合成此蛋白質':'關閉','lbl sm','end').style.setProperty('fill',on?COL.green:COL.mute);});
+    out.innerHTML=`<span class="big">${CN[cell]}</span>（來自${ORIG[cell]}）：6 個基因<b>都在</b>它的 DNA 裡，但只有標 ON 的被表現。換另一種細胞看看——DNA 一樣，開關不同。`;}
+  segT($('#v5cell'),'cell',v=>{cell=v;drawGene();});
+  /* egg */
+  const E=$('#v5e');let mem=null;
+  const MEM={amnion:{n:'羊膜',bird:'包住胚胎，內有羊水，防止乾燥、緩衝撞擊。',hum:'相同：羊水保護胎兒、維持恆溫、讓胎兒自由活動。',c:'#36e0ff'},
+    chorion:{n:'絨毛膜',bird:'貼在卵殼內側，和尿囊一起經卵殼氣孔進行氣體交換。',hum:'與子宮內膜共同形成胎盤；分泌 hCG。',c:'#ff9f43'},
+    allantois:{n:'尿囊',bird:'儲存含氮廢物（尿酸），並參與氣體交換。',hum:'退化，其血管形成臍帶血管。',c:'#3ee08f'},
+    yolk:{n:'卵黃囊',bird:'包住卵黃，提供胚胎養分。',hum:'很小、幾乎沒有卵黃；是最早的造血場所與原始生殖細胞的來源。',c:'#ffd84d'}};
+  function drawEgg(){clear(E);const hl=k=>mem===k;const w=k=>hl(k)?5:2,op=k=>mem&&!hl(k)?.35:1;
+    el('ellipse',{cx:250,cy:160,rx:200,ry:140,fill:'rgba(255,244,220,.08)',stroke:'#e8dcc0','stroke-width':4},E);txt(E,250,312,'卵殼（有氣孔）','lbl sm');
+    el('ellipse',{cx:250,cy:160,rx:188,ry:128,fill:'none',stroke:MEM.chorion.c,'stroke-width':w('chorion'),'stroke-dasharray':'8 4',opacity:op('chorion')},E);
+    el('circle',{cx:300,cy:200,r:62,fill:'rgba(255,216,77,.35)',stroke:MEM.yolk.c,'stroke-width':w('yolk'),opacity:op('yolk')},E);txt(E,315,215,'卵黃','lbl sm');
+    el('ellipse',{cx:145,cy:200,rx:62,ry:48,fill:'rgba(62,224,143,.15)',stroke:MEM.allantois.c,'stroke-width':w('allantois'),opacity:op('allantois')},E);
+    for(let i=0;i<6;i++)el('circle',{cx:120+i*9,cy:205+(i%2)*10,r:3,fill:'#fff','fill-opacity':.7},E);txt(E,140,232,'尿酸','lbl sm');
+    el('ellipse',{cx:250,cy:110,rx:70,ry:44,fill:'rgba(54,224,255,.15)',stroke:MEM.amnion.c,'stroke-width':w('amnion'),opacity:op('amnion')},E);
+    el('path',{d:'M215,115 q10,-28 40,-22 q30,6 22,30 q-6,16 -30,14 q-12,10 -20,0 q-14,-6 -12,-22 Z',fill:'rgba(255,122,168,.75)'},E);
+    line(E,250,140,280,165,'rgba(255,122,168,.8)',3);line(E,230,140,180,180,'rgba(255,122,168,.8)',3);
+    const labs=[['amnion',250,58],['chorion',430,52],['allantois',90,142],['yolk',378,138]];
+    labs.forEach(([k,x,y])=>{const t=txt(E,x,y,MEM[k].n,'lbl');t.style.setProperty('fill',MEM[k].c);t.setAttribute('opacity',op(k));});
+    if(mem){const m=MEM[mem];out.innerHTML=`<span class="big" style="color:${m.c}">${m.n}</span><br>鳥類（卵中）：${m.bird}<br>人類：${m.hum}`;}
+    else out.innerHTML='點下方的胚外膜，看它在鳥卵與人類中的功能。有卵殼與四種胚外膜的「羊膜卵」，讓胚胎在陸地上也有自己的小池塘。';}
+  segT($('#v5mem'),'mem',v=>{mem=v;drawEgg();});
+  tabSwitch('#v5tabs',{germ:'#v5germ',gene:'#v5gene',egg:'#v5egg'},v=>{if(v==='germ'){drawG();out.innerHTML='先點下方一個器官，再點上方的胚層。';}else if(v==='gene')drawGene();else drawEgg();});
+  chips();drawG();out.innerHTML='18 個器官，看你能不能全部放對。先點下方一個器官，再點上方的胚層。';
+})();
+
+/* ================= V6: placenta exchange, birth feedback, contraception ================= */
+(function(){
+  const svg=$('#v6'),out=$('#v6out');
+  const SUB=[
+    {k:'o2',n:'O₂',dir:1,ok:true,c:'#ff5a5a',d:'由母體擴散進入胎兒；胎兒血紅素對 O₂ 的親和力較高，更容易「搶到」氧。'},
+    {k:'glu',n:'葡萄糖',dir:1,ok:true,c:'#ffd84d',d:'由母體進入胎兒，是胎兒主要的能量來源。'},
+    {k:'aa',n:'胺基酸',dir:1,ok:true,c:'#ff9f43',d:'以主動運輸進入胎兒，用來合成蛋白質。'},
+    {k:'igg',n:'IgG 抗體',dir:1,ok:true,c:'#36e0ff',d:'母體 IgG 可通過胎盤，讓新生兒出生後數個月有被動免疫。'},
+    {k:'co2',n:'CO₂',dir:-1,ok:true,c:'#9fb6d9',d:'由胎兒擴散回母體，由母親的肺排出。'},
+    {k:'urea',n:'尿素',dir:-1,ok:true,c:'#b48cff',d:'胎兒的含氮廢物回到母體，由母親的腎臟排出。'},
+    {k:'rbc',n:'紅血球',dir:0,ok:false,c:'#e0475a',d:'細胞無法通過胎盤；母胎血液不直接混合，所以血型不同也不會在胎盤凝集。'},
+    {k:'igm',n:'IgM 抗體',dir:0,ok:false,c:'#5a8cff',d:'分子太大，不易通過胎盤；ABO 血型的天然抗體主要是 IgM。'},
+    {k:'alc',n:'酒精',dir:1,ok:true,bad:true,c:'#ff5a5a',d:'⚠ 能通過胎盤！孕期飲酒可能造成胎兒酒精症候群。'},
+    {k:'nic',n:'尼古丁、CO',dir:1,ok:true,bad:true,c:'#ff5a5a',d:'⚠ 能通過胎盤！抽菸使胎兒缺氧、生長遲緩。'},
+    {k:'vir',n:'德國麻疹病毒',dir:1,ok:true,bad:true,c:'#ff5a5a',d:'⚠ 部分病毒能通過胎盤造成先天缺陷，所以育齡女性應接種疫苗。'}];
+  let cur=null,anim=null;
+  const sb=$('#v6sub');SUB.forEach(s=>{const b=document.createElement('button');b.textContent=s.n;b.dataset.sub=s.k;b.onclick=()=>pick(s.k);sb.appendChild(b);});
+  function base(){clear(svg);
+    el('rect',{x:10,y:40,width:200,height:250,rx:14,fill:'rgba(224,71,90,.16)',stroke:'#e0475a'},svg);txt(svg,110,22,'母體血液（子宮內膜血池）','lbl sm');
+    el('rect',{x:310,y:40,width:200,height:250,rx:14,fill:'rgba(90,140,255,.16)',stroke:'#5a8cff'},svg);txt(svg,410,22,'胎兒血液（絨毛內微血管）','lbl sm');
+    el('rect',{x:240,y:40,width:40,height:250,rx:8,fill:'rgba(255,159,67,.25)',stroke:COL.orange,'stroke-dasharray':'6 4'},svg);
+    txt(svg,260,305,'絨毛薄層細胞','lbl sm');
+    for(let i=0;i<8;i++){el('ellipse',{cx:40+(i%4)*45,cy:80+Math.floor(i/4)*150,rx:11,ry:7,fill:'#e0475a','fill-opacity':.6},svg);el('ellipse',{cx:345+(i%4)*45,cy:80+Math.floor(i/4)*150,rx:11,ry:7,fill:'#5a8cff','fill-opacity':.6},svg);}
+    txt(svg,110,268,'臍動脈帶來：CO₂、廢物','lbl sm');txt(svg,410,268,'經臍靜脈回胎兒：O₂、養分','lbl sm');}
+  function pick(k){cur=SUB.find(s=>s.k===k);setSeg(sb,'sub',k);if(anim)cancelAnimationFrame(anim);let t0=null;const s=cur;
+    const f=ts=>{if(!t0)t0=ts;const u=Math.min(1,(ts-t0)/1600);base();
+      for(let i=0;i<5;i++){const yy=90+i*38;let x;
+        if(s.dir===1)x=40+u*400+(i%2)*12;else if(s.dir===-1)x=480-u*400-(i%2)*12;else{x=60+Math.min(u*2,1)*165;}
+        if(!s.ok&&u>.5)x=225-(i%2)*6;
+        el('circle',{cx:x,cy:yy,r:s.k==='igm'||s.k==='rbc'?12:8,fill:s.c,stroke:'#fff','stroke-width':1.2},svg);}
+      if(!s.ok&&u>.5){const tx=txt(svg,260,190,'✘','lbl');tx.style.setProperty('fill',COL.red);tx.style.setProperty('font-size','40px');}
+      if(u<1)anim=requestAnimationFrame(f);else anim=null;};
+    anim=requestAnimationFrame(f);
+    const dir=s.dir===1?'母體 → 胎兒':s.dir===-1?'胎兒 → 母體':'無法通過';
+    out.innerHTML=`<span class="big" style="color:${s.c}">${s.n}</span>　<b class="${s.ok?(s.bad?'r':'g'):'o'}">${dir}</b><br>${s.d}`;}
+  /* birth */
+  const B=$('#v6b');let lv=0,auto=null;
+  const NODES=[['胎頭壓迫子宮頸',260,40],['神經訊號傳到下視丘',420,150],['腦垂腺後葉釋放催產素',260,262],['子宮收縮更強',100,150]];
+  function drawB(){clear(B);const done=lv>=6,ox=lv/6;
+    NODES.forEach(([n,x,y],i)=>{box(B,x-82,y-20,164,40,n,{fill:'rgba(15,44,92,.95)',stroke:done?'rgba(159,182,217,.4)':COL.orange});});
+    if(!done){arrow(B,330,62,410,126,COL.orange,3);arrow(B,410,174,330,240,COL.orange,3);arrow(B,190,240,110,174,COL.orange,3);arrow(B,110,126,190,62,COL.orange,3);}
+    txt(B,260,110,done?'胎兒產出 → 循環停止':'正回饋（越來越強）','lbl');
+    el('rect',{x:215,y:145,width:100,height:10,rx:5,fill:'rgba(120,190,255,.15)'},B);el('rect',{x:215,y:170,width:100,height:10,rx:5,fill:'rgba(120,190,255,.15)'},B);
+    el('rect',{x:215,y:145,width:100*ox,height:10,rx:5,fill:COL.cyan},B);el('rect',{x:215,y:170,width:100*ox,height:10,rx:5,fill:COL.pink},B);
+    txt(B,208,150,'催產素','lbl sm','end');txt(B,208,175,'收縮','lbl sm','end');
+    out.innerHTML=done?'<span class="big g">胎兒產出</span>：子宮頸不再受壓，正回饋的刺激來源消失，循環才停止。之後胎盤娩出。<br>對照：負回饋使數值回到正常（如血糖）；正回饋讓過程越來越強、快速完成（分娩、排卵前的 LH 高峰）。'
+      :`第 <b>${lv}</b> 輪：每一輪子宮收縮 → 胎頭更用力壓迫子宮頸 → 釋放更多催產素 → 收縮更強。（臨床上可用合成催產素「催生」）`;}
+  $('#v6loop').onclick=()=>{lv=Math.min(6,lv+1);drawB();};
+  $('#v6br').onclick=()=>{lv=0;if(auto){clearInterval(auto);auto=null;}drawB();};
+  $('#v6auto').onclick=()=>{if(auto)return;auto=setInterval(()=>{lv++;drawB();if(lv>=6){clearInterval(auto);auto=null;}},800);};
+  /* contraception */
+  const C=$('#v6c');let cm=null;
+  const CM={condom:{at:[[400,250]],t:'物理阻隔精子進入陰道。',s:'唯一能降低性傳染病風險的方法（需全程正確使用）。'},
+    pill:{at:[[80,40],[70,150]],t:'雌激素＋黃體素負回饋抑制 GnRH、FSH、LH → 不排卵；子宮頸黏液變稠。',s:'需每天按時服用、經醫師評估；不能預防性病。'},
+    iud:{at:[[160,170]],t:'放在子宮內，干擾精子活動與著床。',s:'由醫師放置，可維持數年；不能預防性病。'},
+    vas:{at:[[390,120]],t:'切斷輸精管，精液中沒有精子。',s:'睪固酮經血液運送，第二性徵與射精都不受影響。'},
+    tubal:{at:[[105,115],[215,115]],t:'切斷輸卵管，精卵無法相遇。',s:'不影響卵巢激素與月經。'},
+    rhythm:{at:[],t:'避開易受孕期。',s:'排卵日會變動、精子可存活數天，<b class="r">失敗率高，不建議當作主要方法</b>。'}};
+  function drawC(){clear(C);
+    txt(C,160,18,'女性（示意）','lbl sm');txt(C,410,18,'男性（示意）','lbl sm');
+    box(C,30,30,100,26,'下視丘／腦垂腺',{});
+    el('ellipse',{cx:70,cy:150,rx:24,ry:15,fill:'rgba(255,216,77,.25)',stroke:COL.yellow},C);el('ellipse',{cx:250,cy:150,rx:24,ry:15,fill:'rgba(255,216,77,.25)',stroke:COL.yellow},C);
+    txt(C,70,176,'卵巢','lbl sm');
+    el('path',{d:'M90,140 Q120,100 145,130 M230,140 Q200,100 175,130',stroke:COL.pink,'stroke-width':8,fill:'none'},C);txt(C,215,92,'輸卵管','lbl sm');
+    el('path',{d:'M140,130 L180,130 Q178,200 168,215 L152,215 Q142,200 140,130 Z',fill:'rgba(224,71,90,.2)',stroke:'#e0475a','stroke-width':2},C);txt(C,160,170,'子宮','lbl sm');
+    el('rect',{x:153,y:215,width:14,height:70,fill:'rgba(224,71,90,.15)',stroke:'#e0475a'},C);txt(C,195,262,'陰道','lbl sm');
+    arrow(C,80,56,72,132,'rgba(54,224,255,.6)',2);txt(C,112,94,'FSH、LH','lbl sm');
+    el('ellipse',{cx:370,cy:230,rx:20,ry:26,fill:'rgba(54,224,255,.2)',stroke:COL.cyan},C);txt(C,330,232,'睪丸','lbl sm');
+    el('path',{d:'M378,206 Q395,150 400,110 Q420,90 440,120 L440,280',stroke:COL.cyan,'stroke-width':6,fill:'none'},C);txt(C,470,110,'輸精管','lbl sm');txt(C,470,260,'尿道','lbl sm');
+    if(cm){CM[cm].at.forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:20,fill:'none',stroke:COL.red,'stroke-width':4},C);line(C,x-12,y-12,x+12,y+12,COL.red,3);line(C,x-12,y+12,x+12,y-12,COL.red,3);});
+      const b=$$('#v6m button').find(x=>x.dataset.cm===cm).textContent;out.innerHTML=`<span class="big">${b}</span>　原理：${CM[cm].t}<br>${CM[cm].s}`;}
+    else out.innerHTML='點下方的避孕方法，看它作用在哪個位置。避孕與健康資訊請以醫療院所與衛生單位為準。';}
+  segT($('#v6m'),'cm',v=>{cm=v;drawC();});
+  tabSwitch('#v6tabs',{pla:'#v6pla',birth:'#v6birth',contra:'#v6contra'},v=>{if(v==='pla'){base();out.innerHTML='點下方的物質，看它能不能通過胎盤、往哪個方向。';}else if(v==='birth')drawB();else drawC();});
+  base();out.innerHTML='點下方的物質，看它能不能通過胎盤、往哪個方向。母體與胎兒的血液在胎盤中不直接混合，只隔著絨毛的薄層細胞交換物質。';
+})();
+const MINDMAP={"name":"第五章 生殖與胚胎發育","children":[{"name":"5-1 動物的生殖方式","children":[{"name":"無性生殖","children":[{"name":"分裂生殖（草履蟲）"},{"name":"出芽生殖（水螅）"},{"name":"斷裂與再生（渦蟲）"},{"name":"孤雌生殖（蚜蟲、雄蜂）"},{"name":"快速、不需配偶、變異小"}]},{"name":"有性生殖","children":[{"name":"精子 + 卵 → 受精卵"},{"name":"減數分裂與互換 → 變異大"},{"name":"雌雄同體：蚯蚓異體受精"}]},{"name":"受精方式","children":[{"name":"體外受精：需要水、配子多"},{"name":"體內受精：適應陸地、配子少"}]},{"name":"胚胎發育場所","children":[{"name":"卵生：靠卵黃"},{"name":"卵胎生：母體內孵化、靠卵黃"},{"name":"胎生：經胎盤獲得養分"}]}]},{"name":"5-2 人類的生殖系統與配子形成","children":[{"name":"男性生殖系統","children":[{"name":"睪丸：曲細精管產精、間質細胞分泌睪固酮"},{"name":"陰囊：低於體溫 2～3 °C"},{"name":"副睪：儲存並使精子成熟"},{"name":"輸精管：運送精子"},{"name":"儲精囊、攝護腺、尿道球腺"}]},{"name":"女性生殖系統","children":[{"name":"卵巢：產卵、分泌雌激素與黃體素"},{"name":"輸卵管上段：受精部位"},{"name":"子宮內膜：著床與發育"},{"name":"子宮頸、陰道"}]},{"name":"精子形成","children":[{"name":"精原細胞（2n）→ 初級精母細胞（2n）"},{"name":"1 個初級精母細胞 → 4 個精子（n）"},{"name":"青春期開始、持續一生"}]},{"name":"卵子形成","children":[{"name":"初級卵母細胞停在減數分裂 I 前期"},{"name":"排出次級卵母細胞（停在減數分裂 II 中期）"},{"name":"受精後完成減數分裂 II"},{"name":"1 個卵 + 極體，細胞質不均分"}]},{"name":"配子構造","children":[{"name":"精子：頂體、中段粒線體、鞭毛"},{"name":"卵：大、不能移動、有透明帶與放射冠"}]}]},{"name":"5-3 生殖的激素調節","children":[{"name":"下視丘－腦垂腺－性腺軸","children":[{"name":"下視丘分泌 GnRH"},{"name":"腦垂腺前葉分泌 FSH、LH"}]},{"name":"男性激素調節","children":[{"name":"FSH → 塞氏細胞 → 精子形成"},{"name":"LH → 間質細胞 → 睪固酮"},{"name":"睪固酮與抑制素負回饋"}]},{"name":"卵巢週期（28 天）","children":[{"name":"濾泡期：FSH 使濾泡發育、雌激素上升"},{"name":"第 14 天：LH 高峰 → 排卵"},{"name":"黃體期：黃體分泌黃體素"}]},{"name":"子宮週期","children":[{"name":"月經期（第 1～5 天）：內膜剝落"},{"name":"增生期（第 6～13 天）：內膜增厚"},{"name":"分泌期（第 15～28 天）：準備著床"}]},{"name":"回饋機制","children":[{"name":"低濃度雌激素 → 負回饋"},{"name":"高濃度雌激素 → 正回饋 → LH 高峰"},{"name":"黃體素 + 雌激素 → 負回饋"}]},{"name":"基礎體溫","children":[{"name":"排卵後上升 0.3～0.5 °C（黃體素）"}]}]},{"name":"5-4 受精與著床","children":[{"name":"受精過程","children":[{"name":"獲能"},{"name":"頂體反應：分解放射冠與透明帶"},{"name":"精卵細胞膜融合"},{"name":"阻止多精入卵（快速與緩慢）"},{"name":"完成減數分裂 II、核融合"},{"name":"部位：輸卵管上段（壺腹部）"}]},{"name":"早期發育與著床","children":[{"name":"卵裂：細胞變小、總體積不變"},{"name":"桑椹胚（第 3～4 天）"},{"name":"囊胚（第 5 天）：滋胚層 + 內細胞團"},{"name":"著床（第 6～7 天）"}]},{"name":"激素與驗孕","children":[{"name":"滋胚層分泌 hCG"},{"name":"hCG 維持黃體 → 黃體素持續分泌"},{"name":"驗孕：檢測尿中 hCG"}]},{"name":"雙胞胎","children":[{"name":"同卵：1 個受精卵分裂成 2 個胚胎"},{"name":"異卵：2 個卵分別受精"}]}]},{"name":"5-5 胚胎發育","children":[{"name":"發育階段","children":[{"name":"受精卵 → 卵裂 → 囊胚"},{"name":"原腸胚 → 神經胚 → 器官形成 → 胎兒"}]},{"name":"三胚層衍生器官","children":[{"name":"外胚層：表皮、神經系統、感覺器官"},{"name":"中胚層：骨骼、肌肉、循環、排泄、生殖"},{"name":"內胚層：消化道與呼吸道內襯、肝、胰"}]},{"name":"器官形成","children":[{"name":"神經管 → 腦與脊髓（補充葉酸）"},{"name":"第 3～8 週器官形成期，最易受藥物影響"},{"name":"第 9 週起稱胎兒"}]},{"name":"胚外膜與羊膜卵","children":[{"name":"羊膜：羊水保護胚胎"},{"name":"絨毛膜：人類形成胎盤、鳥類氣體交換"},{"name":"尿囊：人類形成臍帶血管、鳥類儲存尿酸"},{"name":"卵黃囊：鳥類供養分、人類早期造血"},{"name":"羊膜卵使動物適應陸地"}]}]},{"name":"5-6 胎盤、分娩與生殖健康","children":[{"name":"胎盤與臍帶","children":[{"name":"絨毛膜 + 子宮內膜"},{"name":"母胎血液不直接混合"},{"name":"O₂、養分、IgG → 胎兒；CO₂、尿素 → 母體"},{"name":"酒精、尼古丁、部分病毒可通過"},{"name":"約第 3 個月起分泌黃體素與雌激素"},{"name":"2 條臍動脈（缺氧）+ 1 條臍靜脈（含氧）"}]},{"name":"分娩","children":[{"name":"正回饋"},{"name":"子宮頸受壓 → 下視丘 → 腦垂腺後葉釋放催產素 → 子宮收縮"}]},{"name":"泌乳","children":[{"name":"泌乳素（腦垂腺前葉）→ 製造乳汁"},{"name":"催產素（腦垂腺後葉）→ 排出乳汁"},{"name":"初乳含 IgA：被動免疫"}]},{"name":"避孕方法","children":[{"name":"保險套：物理阻隔、可降低性病風險"},{"name":"口服避孕藥：負回饋抑制 FSH、LH，不排卵"},{"name":"子宮內避孕器：干擾著床"},{"name":"輸精管與輸卵管結紮"}]},{"name":"人工生殖","children":[{"name":"人工授精"},{"name":"試管嬰兒：體外受精 + 胚胎植入"}]},{"name":"性傳染病","children":[{"name":"細菌：梅毒、淋病（抗生素治療）"},{"name":"病毒：HPV（疫苗預防）、HIV（攻擊輔助 T 細胞）"}]}]}]};
+const CARDS_RAW=[{"f":"草履蟲與變形蟲主要透過哪一種無性生殖方式繁殖後代？","b":"分裂生殖（一個親代個體分裂成兩個大小相近的新個體）"},{"f":"水螅、海綿及珊瑚常見的無性生殖方式為何？","b":"出芽生殖（親代身體長出芽體，長大後脫離或留於原處形成群體）"},{"f":"渦蟲身體切成數段後每段再生出缺少的部分，此現象稱為？","b":"斷裂與再生"},{"f":"蚜蟲（春夏季）與蜜蜂的雄蜂未經受精直接由卵發育成個體，此現象稱為？","b":"孤雌生殖"},{"f":"相較於無性生殖，有性生殖在演化適應上的最大優點為何？","b":"產生較大的遺傳變異，使族群較能適應變動劇烈的環境"},{"f":"蚯蚓屬於雌雄同體生物，其行有性生殖時的受精方式為何？","b":"異體受精（兩個個體互相交換精子，以增加遺傳變異）"},{"f":"為何體內受精動物每次排出的配子數量通常遠少於體外受精動物？","b":"體內受精環境受到保護且精卵距離相近，受精成功率高、損失少"},{"f":"卵生、卵胎生與胎生生物在胚胎發育養分來源上有何差異？","b":"卵生與卵胎生主要由卵內的卵黃提供養分；胎生主要經由胎盤由母體供給"},{"f":"常見迷思辨正：雌雄同體的動物都是進行自我受精嗎？","b":"錯誤。多數雌雄同體動物（如蚯蚓）會與其他個體交換精子進行異體受精"},{"f":"男性睪丸位於陰囊內的主要生理意義為何？","b":"使睪丸溫度維持比體溫低約 2～3 °C，以利精子正常發育形成"},{"f":"男性睪丸曲細精管之間的間質細胞（萊氏細胞）主要功能為何？","b":"分泌睪固酮（雄性激素）"},{"f":"曲細精管中的塞氏細胞（支持細胞）主要功能為何？","b":"提供精子發育過程所需的養分與環境保護"},{"f":"男性副睪的主要功能為何？","b":"儲存精子，精子在此成熟並獲得運動能力"},{"f":"女性生殖道中，精卵結合受精的正常部位為何？","b":"輸卵管上段（壺腹部）"},{"f":"精子形成與卵子形成在細胞質分配上有何主要差異？","b":"精子形成時細胞質平均分配；卵子形成時細胞質不平均分配，僅產生 1 個大卵細胞"},{"f":"1 個初級精母細胞與 1 個初級卵母細胞，正常情況下分別可形成幾個功能性配子？","b":"初級精母細胞形成 4 個精子；初級卵母細胞僅形成 1 個卵（外加極體）"},{"f":"女性排卵時排出卵巢的細胞處於減數分裂的哪一個階段？","b":"減數分裂 II 中期（此時稱為次級卵母細胞）"},{"f":"精子頭部頂體（acrosome）的主要功能為何？","b":"釋放水解酶分解卵外層的放射冠與透明帶，協助精子穿入"},{"f":"常見迷思辨正：女性排卵時排出的是已完成減數分裂的成熟卵細胞嗎？","b":"錯誤。排出的是停在減數分裂 II 中期的次級卵母細胞，受精後才完成減數分裂 II"},{"f":"在下視丘－腦垂腺－性腺軸中，下視丘分泌何種激素調控腦垂腺前葉？","b":"促性腺激素釋放激素（GnRH）"},{"f":"男性體內 FSH 與 LH 的主要作用標的與功能分別為何？","b":"FSH 作用於塞氏細胞促進精子形成；LH 作用於間質細胞刺激睪固酮分泌"},{"f":"月經週期第 12～13 天持續高濃度的雌激素對下視丘與腦垂腺會產生何種回饋作用？","b":"轉為正回饋，刺激下視丘與腦垂腺大量分泌 LH，引發 LH 高峰"},{"f":"月經週期第 14 天引發排卵的最關鍵直接激素訊號為何？","b":"LH 高峰（黃體生成素突增）"},{"f":"黃體期時，黃體主要分泌哪兩種激素來維持子宮內膜增厚與腺體分泌？","b":"黃體素與雌激素"},{"f":"未受精狀況下，月經來潮的直接觸發原因為何？","b":"黃體退化導致黃體素與雌激素濃度驟降，使子宮內膜失去支持而剝落出血"},{"f":"排卵後基礎體溫上升約 0.3～0.5 °C 的原因為何？","b":"黃體素作用於下視丘，使體溫設定點略微升高"},{"f":"若某女性月經週期穩定為 32 天，預估其排卵日約在週期的第幾天？","b":"第 18 天（排卵日 ≈ 週期天數 − 14 天）"},{"f":"常見迷思辨正：月經是排卵當時所流出的血液嗎？","b":"錯誤。月經是未受精時黃體退化、激素驟降導致子宮內膜剝落，發生在排卵後約 14 天"},{"f":"受精過程中，阻止多精入卵的緩慢阻止機制是如何發生的？","b":"精核進入後，卵釋放皮質顆粒使透明帶結構改變變硬，阻止其他精子穿入"},{"f":"受精卵在輸卵管進行卵裂（cleavage）時，細胞數量與胚胎總體積有何變化？","b":"細胞數量快速倍增，但胚胎總體積幾乎維持不變，每個細胞越變越小"},{"f":"囊胚（blastocyst）構造中，將來會發育成胎兒本體的是哪一部分？","b":"內細胞團（胚胎幹細胞即取自此處）"},{"f":"受精後約第幾天，囊胚會侵入子宮內膜開始進行著床？","b":"第 6～7 天（約第 2 週末著床完成）"},{"f":"胚胎著床後滋胚層分泌的 hCG（人類絨毛膜促性腺激素）主要生理功能為何？","b":"維持黃體不退化，繼續分泌黃體素與雌激素，防止子宮內膜剝落與月經來潮"},{"f":"市售驗孕試紙主要是透過檢測尿液中的哪一種激素成分？","b":"hCG（人類絨毛膜促性腺激素）"},{"f":"同卵雙胞胎與異卵雙胞胎在受精卵來源上有何本質差異？","b":"同卵雙胞胎來自 1 個受精卵分裂成兩個胚胎；異卵雙胞胎來自 2 個卵分別與 2 個精子受精"},{"f":"常見迷思辨正：精子與卵在輸卵管受精的當天即算成功懷孕嗎？","b":"錯誤。受精卵需經過卵裂並於受精後第 6～7 天成功著床於子宮內膜，才算正式懷孕"},{"f":"原腸胚形成的三胚層中，神經系統（腦與脊髓）衍生自哪一胚層？","b":"外胚層"},{"f":"骨骼、肌肉、循環系統（心臟、血液）與排泄生殖器官衍生自哪一胚層？","b":"中胚層"},{"f":"消化道與呼吸道的內襯上皮、肝臟及胰臟衍生自哪一胚層？","b":"內胚層"},{"f":"計畫懷孕或懷孕早期的女性補充何種維生素可降低胎兒神經管缺陷（如脊柱裂）風險？","b":"葉酸"},{"f":"神經細胞與肌肉細胞來自同一受精卵且 DNA 相同，為何形態與功能差異巨大？","b":"細胞分化過程中表現（打開）的基因不同，所合成的蛋白質不同"},{"f":"羊膜卵（amniotic egg）中的羊膜與羊水主要提供何種功能？","b":"包覆胚胎防止乾燥，並緩衝外力撞擊以保護胚胎自由活動"},{"f":"羊膜卵在脊椎動物演化史上有何重大意義？","b":"使爬蟲類、鳥類等動物完全擺脫生殖必須依賴水環境的限制，成功適應陸地生活"},{"f":"常見迷思辨正：懷孕第 3～8 週與第 30 週相比，何者受到藥物影響更容易造成畸形？","b":"第 3～8 週。此階段為器官形成期，細胞正快速分化形成器官，受干擾極易造成構造畸形"},{"f":"人類胎盤是由母體的什麼構造與胚胎的什麼構造共同組成的？","b":"母體的子宮內膜與胚胎的絨毛膜"},{"f":"懷孕期間母體與胎兒的血液是否直接混合？物質如何交換？","b":"血液不直接混合，物質透過絨毛薄層細胞以擴散、主動運輸等方式進行交換"},{"f":"母體血液中的哪一種免疫球蛋白（抗體）能通過胎盤給予胎兒被動免疫？","b":"IgG 抗體"},{"f":"臍帶內的臍動脈與臍靜脈，哪一條血管運送含氧量較高、富含養分的血液？","b":"臍靜脈（由胎盤流回胎兒心臟）"},{"f":"分娩過程中，催產素引起子宮收縮的生理調節屬於正回饋還是負回饋？","b":"正回饋（胎頭壓迫子宮頸刺激催產素釋放，使收縮更強，壓迫加大，直到胎兒產出）"},{"f":"泌乳素與催產素在乳汁分泌機制中各自扮演何種角色？","b":"泌乳素（腦垂腺前葉）刺激乳腺製造乳汁；催產素（腦垂腺後葉）促進乳腺平滑肌收縮排出乳汁"},{"f":"常規口服避孕藥（含雌激素與黃體素）達到避孕效果的主要機制為何？","b":"透過負回饋作用抑制下視丘分泌 GnRH 及腦垂腺分泌 FSH 與 LH，使濾泡無法成熟與排卵"},{"f":"男性進行輸精管結紮手術後，是否會影響睪固酮分泌與第二性徵？","b":"不會。睪固酮由間質細胞分泌並經血液運送，結紮僅切斷精子運送通道，不影響激素與第二性徵"},{"f":"試管嬰兒技術（IVF）中，受精作用與早期胚胎發育是在何處進行？","b":"體外培養皿中受精與發育，隨後再將胚胎植入母體子宮內繼續發育"},{"f":"在各種避孕方法中，哪一種方法是唯一能夠同時降低性傳染病感染風險的？","b":"保險套（正確且全程使用）"},{"f":"常見迷思辨正：胎盤可以完全阻擋所有有害物質與病原體進入胎兒體內嗎？","b":"錯誤。酒精、尼古丁、部分藥物及病毒（如德國麻疹病毒、HIV）皆可通過胎盤危害胎兒"}];
+(function(){
+  const box=$('#mindmap');if(!MINDMAP){box.textContent='（心智圖資料尚未載入）';return;}
+  const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+  const COLORS=['#ffd84d','#36e0ff','#ff9f43','#3ee08f','#ff7aa8','#b48cff','#5a8cff'];
+  const node=n=>n.children&&n.children.length?`<details open><summary>${esc(n.name)}</summary>${
+      n.children.every(c=>!c.children||!c.children.length)?`<div class="mm-leaf">${n.children.map(c=>`<span>${esc(c.name)}</span>`).join('')}</div>`:n.children.map(node).join('')}</details>`
+    :`<div class="mm-leaf"><span>${esc(n.name)}</span></div>`;
+  box.innerHTML=`<div class="mm-root">${esc(MINDMAP.name)}</div><div class="mm-grid">${(MINDMAP.children||[]).map((b,i)=>
+    `<div class="mm-br" style="--bc:${COLORS[i%COLORS.length]}"><h4>${esc(b.name)}</h4>${(b.children||[]).map(node).join('')}</div>`).join('')}</div>`;
+  $('#mmOpen').onclick=()=>$$('#mindmap details').forEach(d=>d.open=true);
+  $('#mmClose').onclick=()=>$$('#mindmap details').forEach(d=>d.open=false);
+})();
+
+/* NotebookLM 學習卡的化學式與數學式是 LaTeX，這裡轉成 Unicode 文字顯示 */
+function tex2u(s){
+  const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','−':'⁻','-':'⁻','n':'ⁿ','x':'ˣ','m':'ᵐ','t':'ᵗ','a':'ᵃ','b':'ᵇ','k':'ᵏ','h':'ʰ','i':'ⁱ','u':'ᵘ','v':'ᵛ','y':'ʸ'};
+  const SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','−':'₋','i':'ᵢ','n':'ₙ'};
+  const supOK=t=>t.length<=2||/^[−\-+]?\d+$/.test(t);
+  const sup=t=>[...t].every(c=>SUP[c])&&supOK(t)?[...t].map(c=>SUP[c]).join(''):'^('+t+')';
+  /* 化學下標：數字用 Unicode 下標（H₂O、P₁），中文直接接在後面（P氣），其他字母保留底線（P_A） */
+  const sub=t=>[...t].every(c=>SUB[c])?[...t].map(c=>SUB[c]).join(''):/[一-鿿]/.test(t)?t:'_'+t;
+  const simple=t=>/^[\w.]+$/.test(t);
+  return s.replace(/\$([^$]+)\$/g,(_,m)=>{
+    m=m.replace(/\\(?:text|mathrm)\{([^{}]*)\}/g,'$1').replace(/\^\\circ/g,'°').replace(/\\circ/g,'°')
+     .replace(/\\propto/g,'∝').replace(/\\(?:long)?rightarrow/g,'→').replace(/\\sum/g,'Σ').replace(/\\bar\{([^{}]*)\}/g,'$1̄')
+     .replace(/\\(?:dots|ldots|cdots)/g,'…').replace(/\\sim/g,'～')
+     .replace(/\\left|\\right/g,'').replace(/\\%/g,'%').replace(/\\mathbb\{R\}/g,'ℝ')
+     .replace(/\\neq/g,'≠').replace(/\\le(q)?/g,'≤').replace(/\\ge(q)?/g,'≥').replace(/\\times/g,'×').replace(/\\div/g,'÷')
+     .replace(/\\cdot/g,'·').replace(/\\implies/g,'⇒').replace(/\\Rightarrow/g,'⇒').replace(/\\to/g,'→').replace(/\\infty/g,'∞')
+     .replace(/\\approx/g,'≈').replace(/\\pm/g,'±').replace(/\\,|\\;|\\ /g,' ').replace(/-/g,'−')
+     .replace(/\\alpha/g,'α').replace(/\\beta/g,'β').replace(/\\gamma/g,'γ').replace(/\\Delta/g,'Δ').replace(/\\mu/g,'μ');
+    for(let k=0;k<12;k++){const o=m;
+      m=m.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(_,a,b)=>(simple(a)?a:'('+a+')')+'/'+(simple(b)?b:'('+b+')'))
+         .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,(_,n,x)=>[...n].map(c=>SUP[c]||c).join('')+'√'+(simple(x)?x:'('+x+')'))
+         .replace(/\\sqrt\{([^{}]*)\}/g,(_,x)=>'√'+(simple(x)?x:'('+x+')'))
+         .replace(/\^\{([^{}]*)\}/g,(_,t)=>sup(t)).replace(/\^([0-9a-z])/g,(_,c)=>SUP[c]||'^'+c)
+         .replace(/_\{([^{}]*)\}/g,(_,t)=>sub(t)).replace(/_([0-9])/g,(_,c)=>SUB[c]);
+      if(m===o)break;}
+    return m.replace(/[{}]/g,'').replace(/\\/g,'').replace(/ {2,}/g,' ');
+  });
+}
+const CARDS=CARDS_RAW.map(c=>({f:tex2u(c.f),b:tex2u(c.b)}));
+(function(){
+  const KEY='bio-e3-ch5-cards';let mark={};try{mark=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){mark={};}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mark));}catch(e){}};
+  let order=CARDS.map((_,i)=>i),filter='all',pos=0;
+  const fc=$('#fc');
+  const list=()=>filter==='all'?order:order.filter(i=>mark[i]!=='know');
+  function show(){
+    const L=list();
+    if(!CARDS.length){$('#fcFront').textContent='（學習卡資料尚未載入）';$('#fcStat').textContent='';return;}
+    if(!L.length){$('#fcFront').textContent='🎉 全部都會了！按「清除標記」或切回「全部」再練一次。';$('#fcBack').textContent='';fc.classList.remove('flip');statLine();return;}
+    pos=(pos+L.length)%L.length;const i=L[pos],c=CARDS[i];fc.classList.remove('flip');
+    const tag=`第 ${pos+1} / ${L.length} 張`+(mark[i]==='know'?'　✔ 會了':mark[i]==='again'?'　↻ 再複習':'');
+    setTimeout(()=>{$('#fcFront').textContent=c.f;$('#fcBack').textContent=c.b;},fc.classList.contains('flip')?250:0);
+    $('#fcFront').textContent=c.f;$('#fcBack').textContent=c.b;$('#fcTagF').textContent=tag;$('#fcTagB').textContent=tag+'　答案';statLine();
+  }
+  function statLine(){const k=Object.values(mark).filter(v=>v==='know').length,a=Object.values(mark).filter(v=>v==='again').length;
+    $('#fcStat').textContent=`共 ${CARDS.length} 張｜我會了 ${k}｜再複習 ${a}｜未標記 ${CARDS.length-k-a}`;}
+  const flip=()=>fc.classList.toggle('flip');
+  fc.onclick=flip;$('#fcFlip').onclick=flip;
+  $('#fcPrev').onclick=()=>{pos--;show();};$('#fcNext').onclick=()=>{pos++;show();};
+  $('#fcShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;show();};
+  const setMark=v=>{const L=list();if(!L.length)return;mark[L[pos]]=v;save();if(filter==='todo'&&v==='know'){show();}else{pos++;show();}};
+  $('#fcKnow').onclick=()=>setMark('know');$('#fcAgain').onclick=()=>setMark('again');
+  $('#fcReset').onclick=()=>{mark={};save();pos=0;show();};
+  segTabs($('#fcFilter'),b=>{filter=b.dataset.f;pos=0;show();});
+  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){flip();e.preventDefault();}if(e.key==='ArrowRight'){pos++;show();}if(e.key==='ArrowLeft'){pos--;show();}});
+  show();
+})();
+
+/* ================= Tools panel ================= */
+(function(){
+  const tools=$('#tools'),head=$('#toolsHead');
+  /* 收合／展開：收合時只剩左側圖示列，頁面內容自動讓位（body.tools-min） */
+  const MINKEY='lesson-tools-min';
+  function setMin(m){tools.classList.toggle('min',m);document.body.classList.toggle('tools-min',m);
+    const b=$('#toolsMin');b.textContent=m?'»':'«';b.title=m?'展開教學工具':'收合成工具列';
+    try{localStorage.setItem(MINKEY,m?'1':'0');}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem(MINKEY);}catch(e){}
+  setMin(saved!==null?saved==='1':innerWidth<900);
+  $$('.tool-tabs button').forEach(b=>b.onclick=()=>{$$('.tool-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tool-pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(tools.classList.contains('min'))setMin(false);});
+  $('#toolsMin').onclick=e=>{e.stopPropagation();setMin(!tools.classList.contains('min'));};
+
+  /* big overlay */
+  const big=$('#bigShow');let bigMode=null;
+  big.onclick=()=>{big.classList.remove('on','alarm');bigMode=null;};
+  function showBig(text,sub,mode){$('#bigNum').textContent=text;$('#bigSub').textContent=sub;big.classList.add('on');bigMode=mode;}
+
+  /* audio */
+  let ac=null;function beep(times=3){if(!$('#tSound').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+      const t0=ac.currentTime+i*0.45;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.4,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.35);o.start(t0);o.stop(t0+0.4);}}catch(e){}}
+
+  /* lottery */
+  let drawn=[],rolling=false;
+  function pool(){const a=+$('#lotFrom').value,b=+$('#lotTo').value,lo=Math.min(a,b),hi=Math.max(a,b);const arr=[];for(let i=lo;i<=hi;i++)if(!$('#lotNoRep').checked||!drawn.includes(i))arr.push(i);return arr;}
+  function hist(){$('#lotHist').innerHTML=drawn.map(n=>`<span>${n}</span>`).join('');$('#lotInfo').textContent=`已抽 ${drawn.length} 位，剩 ${pool().length} 位可抽`;}
+  $('#lotGo').onclick=()=>{if(rolling)return;const p=pool();if(!p.length){$('#lotNum').textContent='抽完';return;}
+    rolling=true;const num=$('#lotNum');const t0=performance.now();
+    const tick=()=>{num.textContent=p[Math.floor(Math.random()*p.length)];if(performance.now()-t0<1300){setTimeout(tick,60+(performance.now()-t0)/12);}
+      else{const pick=p[Math.floor(Math.random()*p.length)];num.textContent=pick;drawn.push(pick);hist();rolling=false;beep(1);
+        if($('#lotBig').checked)showBig(pick,'抽中座號 · 點任意處關閉','lot');}};
+    tick();};
+  $('#lotReset').onclick=()=>{drawn=[];$('#lotNum').textContent='?';hist();};
+  ['lotFrom','lotTo','lotNoRep'].forEach(id=>$('#'+id).onchange=hist);hist();
+
+  /* timer */
+  let total=180,remain=180000,endAt=0,running=false,iv=null;
+  const disp=$('#tDisp'),startBtn=$('#tStart');
+  const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+  function render(){disp.textContent=fmt(remain);if(bigMode==='timer')$('#bigNum').textContent=fmt(remain);}
+  function stop(){running=false;clearInterval(iv);startBtn.textContent=remain>0?'▶ 繼續':'▶ 開始';startBtn.classList.remove('stop');}
+  function set(sec){stop();total=Math.max(0,sec);remain=total*1000;disp.classList.remove('alarm');big.classList.remove('alarm');startBtn.textContent='▶ 開始';render();}
+  startBtn.onclick=()=>{if(running){remain=Math.max(0,endAt-Date.now());stop();render();return;}
+    if(remain<=0)remain=total*1000;if(remain<=0)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+    disp.classList.remove('alarm');big.classList.remove('alarm');
+    running=true;endAt=Date.now()+remain;startBtn.textContent='⏸ 暫停';startBtn.classList.add('stop');
+    iv=setInterval(()=>{remain=Math.max(0,endAt-Date.now());render();if(remain<=0){stop();disp.classList.add('alarm');if(bigMode==='timer'){big.classList.add('alarm');$('#bigSub').textContent='時間到！點任意處關閉';}beep(4);}},200);};
+  $('#tReset').onclick=()=>set(total);
+  $$('[data-s]').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const cur=running?Math.max(0,endAt-Date.now()):remain;const nv=Math.max(0,cur+(+b.dataset.d)*1000);
+    if(running){endAt=Date.now()+nv;remain=nv;}else{remain=nv;total=Math.ceil(nv/1000);}disp.classList.remove('alarm');render();});
+  $('#tBig').onclick=()=>showBig(fmt(remain),running?'計時中 · 點任意處關閉':'點任意處關閉','timer');
+
+  /* pen */
+  const cv=$('#ink'),ctx=cv.getContext('2d');let strokes=[],cur=null,active=false,color='#ff5a5a',mode='pen';
+  const COLORS=['#ff5a5a','#ffd84d','#36e0ff','#3ee08f','#ffffff','#000000'];
+  $('#penColors').innerHTML=COLORS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('');
+  $$('#penColors .sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;$$('#penColors .sw').forEach(x=>x.classList.toggle('on',x===b));if(mode==='er')setMode('pen');});
+  function setMode(m){mode=m;$$('#penModes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));}
+  $$('#penModes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);redraw();}
+  function redraw(){ctx.clearRect(0,0,innerWidth,innerHeight);const sx=scrollX,sy=scrollY;
+    for(const s of strokes){if(s.pts.length<1)continue;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.globalCompositeOperation=s.mode==='er'?'destination-out':'source-over';ctx.globalAlpha=s.mode==='hl'?0.35:1;
+      ctx.strokeStyle=s.color;ctx.lineWidth=s.mode==='hl'?s.size*3:(s.mode==='er'?s.size*4:s.size);
+      ctx.beginPath();ctx.moveTo(s.pts[0][0]-sx,s.pts[0][1]-sy);for(const p of s.pts)ctx.lineTo(p[0]-sx,p[1]-sy);if(s.pts.length===1)ctx.lineTo(s.pts[0][0]-sx+0.1,s.pts[0][1]-sy);ctx.stroke();ctx.restore();}}
+  let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw();});};
+  addEventListener('resize',size);addEventListener('scroll',()=>{if(strokes.length)sched();},{passive:true});
+  cv.addEventListener('pointerdown',e=>{if(!active)return;cv.setPointerCapture(e.pointerId);cur={mode,color,size:+$('#penSize').value,pts:[[e.clientX+scrollX,e.clientY+scrollY]]};strokes.push(cur);sched();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push([e.clientX+scrollX,e.clientY+scrollY]);sched();});
+  const end=()=>{cur=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{scrollBy(0,e.deltaY);},{passive:true});
+  function setActive(on){active=on;cv.classList.toggle('active',on);document.body.classList.toggle('inking',on);
+    const b=$('#penToggle');b.textContent=on?'⏹ 結束畫筆':'✏️ 開始畫筆';b.classList.toggle('stop',on);}
+  $('#penToggle').onclick=()=>setActive(!active);
+  $('#penUndo').onclick=()=>{strokes.pop();redraw();};
+  $('#penClear').onclick=()=>{strokes=[];redraw();};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)setActive(false);lb.classList.remove('on');big.classList.remove('on','alarm');bigMode=null;}
+    if((e.ctrlKey||e.metaKey)&&e.key==='z'&&active){strokes.pop();redraw();e.preventDefault();}});
+  size();
+})();
+
+/* ================= Superscript exponents =================
+   把文字裡的 a^(m/n)、2^√2、2^1.41 自動改成真正的上標（HTML 用 <sup>，SVG 用縮小上移的 tspan）。
+   互動圖形每次重畫的文字也會被 MutationObserver 自動轉換。 */
+(function(){
+  const RE=/\^(\((?:[^()]|\([^()]*\))*\)|√?[0-9A-Za-z.]+)/g;
+  const SVGNS='http://www.w3.org/2000/svg';
+  function fix(t){
+    const s=t.nodeValue,p=t.parentNode;if(!s||s.indexOf('^')<0||!p)return;
+    if(p.closest&&p.closest('script,style,textarea,title'))return;
+    const svg=p instanceof SVGElement;const frag=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;
+    const plain=x=>{if(!x)return;if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.textContent=x;frag.appendChild(ts);}else frag.appendChild(document.createTextNode(x));};
+    while((m=RE.exec(s))){
+      plain(s.slice(last,m.index));
+      let e=m[1];if(e[0]==='('&&e[e.length-1]===')')e=e.slice(1,-1);
+      if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.setAttribute('baseline-shift','super');ts.setAttribute('font-size','72%');ts.textContent=e;frag.appendChild(ts);}
+      else{const su=document.createElement('sup');su.className='ex';su.textContent=e;frag.appendChild(su);}
+      last=RE.lastIndex;}
+    if(!last)return;plain(s.slice(last));p.replaceChild(frag,t);
+  }
+  function scan(root){
+    if(root.nodeType===3){fix(root);return;}
+    if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('^')>=0?1:3});
+    const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver(ms=>ms.forEach(mu=>{if(mu.type==='characterData')fix(mu.target);else mu.addedNodes.forEach(scan);}))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
+/* nav highlight */
+(function(){const links=$$('nav.top a');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+  $$('.unit').forEach(s=>io.observe(s));})();
+</script>
+</body>
+</html>
